@@ -1,0 +1,19 @@
+Flower pictures: public-domain artworks from The Metropolitan Museum of Art, Open Access (CC0).
+
+mehndi-carnation.webp: "Botanical Painting: Dianthus", unknown artist (ca. 1630). https://www.metmuseum.org/art/collection/search/838375
+mehndi-geranium.webp: "Botanical Painting: Composite Flower", unknown artist (ca. 1630). https://www.metmuseum.org/art/collection/search/838376
+mehndi-marigold.webp: "The Common Marigold and The Rajoman Flowers", Kubo Shunman (19th century). https://www.metmuseum.org/art/collection/search/54095
+mehndi-doors.webp: "Marigold", William Morris (1875). https://www.metmuseum.org/art/collection/search/384018
+barat-rose.webp: "‘Empress Josephine’ or Frankfort Rose (Rosa turbinata), from "Les Roses" by Claude-Antoine Thory", Pierre Joseph Redouté (1817–24). https://www.metmuseum.org/art/collection/search/762055
+barat-tulips-l.webp: "Four Tulips:  Boter man (Butter Man), Joncker (Nobleman), Grote geplumaceerde (The Great Plumed One), and Voorwint (With the Wind)", Jacob Marrel (ca. 1635–45). https://www.metmuseum.org/art/collection/search/337769
+barat-tulips-r.webp: "Four Tulips:  Boter man (Butter Man), Joncker (Nobleman), Grote geplumaceerde (The Great Plumed One), and Voorwint (With the Wind)", Jacob Marrel (ca. 1635–45). https://www.metmuseum.org/art/collection/search/337769
+barat-lemoyne.webp: "A Sheet of Studies of Flowers: A Rose, a Heartsease, a Sweet Pea, a Garden Pea, and a Lax-flowered Orchid", Jacques Le Moyne de Morgues (16th century). https://www.metmuseum.org/art/collection/search/364533
+barat-erica.webp: "Erica Fulgida", Pierre Joseph Redouté (1813). https://www.metmuseum.org/art/collection/search/697702
+walima-ink-rose.webp: "Drawing with Flowers, Butterflies, and Insects", Shafi' 'Abbasi (dated 1059 AH/CE 1649–50). https://www.metmuseum.org/art/collection/search/453578
+walima-ink-bush.webp: "Drawing with Flowers, Butterflies, and Insects", Shafi' 'Abbasi (dated 1059 AH/CE 1649–50). https://www.metmuseum.org/art/collection/search/453578
+walima-fly1.webp: "Drawing with Flowers, Butterflies, and Insects", Shafi' 'Abbasi (dated 1059 AH/CE 1649–50). https://www.metmuseum.org/art/collection/search/453578
+walima-fly2.webp: "Drawing with Flowers, Butterflies, and Insects", Shafi' 'Abbasi (dated 1059 AH/CE 1649–50). https://www.metmuseum.org/art/collection/search/453578
+walima-lily.webp: "Pancratium (American narcissus)", Georg Dionysius Ehret (ca. 1752). https://www.metmuseum.org/art/collection/search/406106
+walima-merian.webp: "Study of Capers, Gorse, and a Beetle", Maria Sibylla Merian (1693). https://www.metmuseum.org/art/collection/search/399922
+walima-rose.webp: "‘Empress Josephine’ or Frankfort Rose (Rosa turbinata), from "Les Roses" by Claude-Antoine Thory", Pierre Joseph Redouté (1817–24). https://www.metmuseum.org/art/collection/search/762055
+walima-paper.webp: "Marigold", William Morris (1875). https://www.metmuseum.org/art/collection/search/384018
