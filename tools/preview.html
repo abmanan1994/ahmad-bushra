@@ -8,17 +8,17 @@
 <style>
   html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #000; }
   #pv { position: relative; width: 1200px; height: 630px; overflow: hidden; }
-  #pv > svg { position: absolute; inset: 0; }
-  .txt { position: absolute; left: 345px; right: 345px; top: 150px; bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #pv .a { position: absolute; }
+  .txt { position: absolute; left: 300px; right: 300px; top: 70px; bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink); }
   .k { margin: 0; font-family: var(--font-script); font-size: 40px; color: var(--gold); line-height: 1.1; }
-  .t { margin: 4px 0 0; font-family: var(--font-caps); font-weight: 600; font-size: 30px; letter-spacing: .34em; padding-left: .34em; color: var(--accent); }
-  .nm { margin: 4px 0 0; font-family: var(--font-script); font-size: 74px; line-height: 1.15; color: var(--ink); white-space: nowrap; }
-  .nm .a { font-family: var(--font-script2); color: var(--gold); font-size: 54px; }
-  .d { margin: 8px 0 0; font-family: var(--font-caps); font-size: 17px; letter-spacing: .12em; white-space: nowrap; color: var(--accent); }
+  .t { margin: 4px 0 0; font-family: var(--font-caps); font-weight: 600; font-size: 28px; letter-spacing: .38em; padding-left: .38em; color: var(--accent); }
+  .nm { margin: 4px 0 0; font-family: var(--font-script); font-size: 86px; line-height: 1.15; white-space: nowrap; }
+  .nm .amp { font-family: var(--font-script2); color: var(--gold); font-size: 60px; }
+  .d { margin: 8px 0 0; font-family: var(--font-caps); font-size: 17px; letter-spacing: .14em; color: var(--accent); white-space: nowrap; }
   .ur .k { font-family: var(--font-ur); font-size: 26px; line-height: 2; }
   .ur .t { font-family: var(--font-ur); font-size: 40px; letter-spacing: 0; padding: 0; line-height: 1.9; margin: 0; }
   .ur .nm { font-family: var(--font-ur); font-size: 58px; line-height: 1.9; margin: 0; }
-  .ur .nm .a { font-family: var(--font-ur); font-size: 40px; }
+  .ur .nm .amp { font-family: var(--font-ur); font-size: 40px; }
   .ur .d { font-family: var(--font-ur); font-size: 24px; letter-spacing: 0; line-height: 2; margin: 0; }
 </style>
 </head>
@@ -33,28 +33,34 @@
     .map(function (f) { return document.fonts.load(f, 'Ahmad احمد'); }));
   var page = await (await fetch('../' + slug + '/index.html')).text();
   var C = JSON.parse(page.match(/window\.CARD = (.*?);<\/script>/)[1]);
-  var UR = C.lang === 'ur';
+  var UR = C.lang === 'ur', A = window.CardArt, ART = '../assets/art/';
   document.documentElement.setAttribute('data-theme', C.theme);
-  var A = window.CardArt;
-  var arch = 'M330 630 V250 C330 170 420 130 520 100 C560 88 592 66 600 30 C608 66 640 88 680 100 C780 130 870 170 870 250 V630';
-  var svg = '<svg viewBox="0 0 1200 630" width="1200" height="630">' +
-    '<rect width="1200" height="630" fill="url(#gF)"/><rect width="1200" height="630" fill="url(#jaali)"/><rect width="1200" height="630" fill="url(#tex)"/>' +
-    '<path d="' + arch + 'Z" fill="url(#gGlow)"/><path d="' + arch + 'Z" fill="url(#tex)"/>' +
-    '<path d="' + arch + '" fill="none" style="stroke:var(--frame-line)" stroke-width="3"/>' +
-    '<path d="M342 630 V252 C342 178 428 140 526 111 C564 99 594 78 600 46 C606 78 636 99 674 111 C772 140 858 178 858 252 V630" fill="none" style="stroke:var(--frame-line)" stroke-width="1.2" opacity=".8"/>' +
-    '<g transform="translate(150 560) scale(2.3)">' + A.cluster(21) + '</g>' +
-    '<g transform="translate(1050 560) scale(-2.3 2.3)">' + A.cluster(34) + '</g>' +
-    '<g transform="translate(150 80) scale(-1.1 -1.1)">' + A.cluster(45) + '</g>' +
-    '<g transform="translate(1050 80) scale(1.1 -1.1)">' + A.cluster(56) + '</g>' +
-    '<g transform="translate(600 24) scale(.6)">' + A.cluster(67) + '</g>' +
-    '</svg>';
+  function im(n, style) { return '<img class="a" src="' + ART + n + '.webp" style="' + style + '">'; }
+  var bg = {
+    mehndi: 'background: radial-gradient(ellipse at 50% 45%, #fff9e8, #f6ebcb 55%, #e9d9a8);',
+    barat: 'background: radial-gradient(ellipse at 50% 45%, #fffdf9, #fbf3ec 50%, #f2e0d8);',
+    walima: 'background: radial-gradient(ellipse at 50% 50%, rgba(240,244,248,.9), rgba(200,212,224,.85)), url(' + ART + 'walima-paper.webp) center / 380px;'
+  }[C.theme];
+  var art = {
+    mehndi: '<div class="a" style="left:0;right:0;top:0">' + A.toran(1200, 100, 4).replace('class="layer toran"', 'style="width:1200px;display:block"') + '</div>' +
+      im('mehndi-carnation', 'width:300px;left:-30px;bottom:-60px') + im('mehndi-marigold', 'width:330px;left:180px;bottom:-90px;opacity:.9') +
+      im('mehndi-marigold', 'width:330px;right:180px;bottom:-90px;opacity:.9;transform:scaleX(-1)') + im('mehndi-geranium', 'width:270px;right:-20px;bottom:-50px'),
+    barat: '<div class="a" style="left:0;right:0;top:0;height:150px">' + A.sehra('', 1200, 150, 64, true).replace('<svg ', '<svg style="width:1200px;height:150px;display:block" ') + '</div>' +
+      im('barat-rose', 'width:330px;left:-40px;bottom:-110px;transform:scaleX(-1)') + im('barat-tulips-r', 'width:300px;right:-30px;bottom:-90px') +
+      im('barat-lemoyne', 'width:170px;left:220px;bottom:-80px;opacity:.85') + im('barat-tulips-l', 'width:190px;right:220px;bottom:-70px;opacity:.85'),
+    walima: im('walima-ink-bush', 'width:300px;left:-40px;top:-40px') + im('walima-rose', 'width:300px;right:-50px;top:-50px') +
+      im('walima-lily', 'width:250px;left:-20px;bottom:-110px') + im('walima-merian', 'width:260px;right:-30px;bottom:-120px') +
+      im('walima-fly1', 'width:80px;left:290px;top:90px;transform:rotate(-10deg)') + im('walima-fly2', 'width:76px;right:290px;top:110px;transform:rotate(12deg)')
+  }[C.theme];
   var day = UR ? C.dayUr + '، ' + C.dateUr : C.dayEn + ' · ' + C.dateEn;
-  var time = C.time ? (UR ? '، ' + C.time.ur : ' · ' + C.time.en) : '';
-  document.getElementById('pv').innerHTML = A.defs(A.tex) + svg +
+  var time = UR ? '، ' + C.coverTime.ur : ' · ' + C.coverTime.en;
+  var pv = document.getElementById('pv');
+  pv.setAttribute('style', bg);
+  pv.innerHTML = art +
     '<div class="txt' + (UR ? ' ur' : '') + '"' + (UR ? ' dir="rtl"' : '') + '>' +
       '<p class="k">' + (UR ? C.event.kickerUr : C.event.kicker) + '</p>' +
       '<p class="t">' + (UR ? C.event.ur : C.event.en) + '</p>' +
-      '<p class="nm">' + (UR ? 'احمد <span class="a">و</span> بشریٰ' : 'Ahmad <span class="a">&amp;</span> Bushra') + '</p>' +
+      '<p class="nm"' + (C.names ? ' style="font-size:' + (UR ? '46px' : '66px') + '"' : '') + '>' + (C.names ? (UR ? 'احمد، ارم <span class="amp">اور</span> عائشہ' : 'Ahmad, Iram <span class="amp">&amp;</span> Ayesha') : (UR ? 'احمد <span class="amp">و</span> بشریٰ' : 'Ahmad <span class="amp">&amp;</span> Bushra')) + '</p>' +
       '<p class="d">' + day + time + '</p>' +
     '</div>';
 })();
