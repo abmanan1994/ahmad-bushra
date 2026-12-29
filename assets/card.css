@@ -198,6 +198,10 @@ img { display: block; max-width: none; }
 .cover.mehndi .toran { left: 0; right: 0; top: 0; width: 100%; height: auto; }
 .cover.mehndi .diyas { left: 28%; width: 44%; bottom: 16%; height: auto; }
 .cover.mehndi .mandala { left: 50%; top: 47%; width: 112%; transform: translate(-50%, -50%); opacity: .22; }
+.rangoli .cover.mehndi .mandala { opacity: .6; }
+.mandala .rang { opacity: 0; }
+.cover.show .mandala .rang { animation: rangIn 3s ease forwards 1.6s; }
+@keyframes rangIn { to { opacity: .8; } }
 
 /* Barat cover */
 .cover.barat { background: radial-gradient(ellipse at 50% 40%, #fffdf9, #fbf3ec 50%, #f2e0d8); }

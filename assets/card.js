@@ -151,12 +151,23 @@
     return s + '</svg>';
   }
   function mandalaSVG() {
-    var s = '<svg class="layer mandala" viewBox="-150 -150 300 300" aria-hidden="true"><g class="spin" fill="none" stroke="#8a5a2a" stroke-width="1">', i;
+    var s = '<svg class="layer mandala" viewBox="-150 -150 300 300" aria-hidden="true"><g class="spin">', i;
+    // light colours of the rangoli, filled in after the lines draw
+    var COL = ['#f8c9c6', '#fde3a7', '#cfe8c8', '#f6cfe0', '#fddcc0', '#d6e6f5'];
+    if (C.rangoli) s += '<g class="rang"><circle r="140" fill="#fff7e8" opacity=".55"/>';
+    if (C.rangoli) for (i = 0; i < 32; i++) { var sa = i / 32 * Math.PI * 2; s += '<circle cx="' + f(Math.cos(sa) * 134) + '" cy="' + f(Math.sin(sa) * 134) + '" r="6.5" fill="' + COL[i % 6] + '"/>'; }
+    if (C.rangoli) {
+      for (i = 0; i < 16; i++) s += '<path transform="rotate(' + (i * 22.5) + ')" d="M0 -66 C17 -84 17 -108 0 -126 C-17 -108 -17 -84 0 -66Z" fill="' + COL[i % 4] + '"/>';
+      s += '<circle r="64" fill="#fff4dc"/>';
+      for (i = 0; i < 8; i++) s += '<path transform="rotate(' + (i * 45 + 11) + ')" d="M0 -28 C15 -38 15 -53 0 -63 C-15 -53 -15 -38 0 -28Z" fill="' + (i % 2 ? '#f6cfe0' : '#fde3a7') + '"/>';
+      s += '<circle r="22" fill="#ffe3a3"/><circle r="11" fill="#f6b8c4"/></g>';
+    }
+    s += '<g fill="none" stroke="#a0703a" stroke-width="1">';
     s += '<circle class="draw" pathLength="1" r="140"/><circle r="130" stroke-dasharray="2 5"/>';
     for (i = 0; i < 16; i++) s += '<path class="draw" pathLength="1" transform="rotate(' + (i * 22.5) + ')" d="M0 -66 C17 -84 17 -108 0 -126 C-17 -108 -17 -84 0 -66Z"/>';
     for (i = 0; i < 8; i++) s += '<path class="draw" pathLength="1" transform="rotate(' + (i * 45 + 11) + ')" d="M0 -28 C15 -38 15 -53 0 -63 C-15 -53 -15 -38 0 -28Z"/>';
     for (i = 0; i < 24; i++) { var a = i / 24 * Math.PI * 2; s += '<circle cx="' + f(Math.cos(a) * 96) + '" cy="' + f(Math.sin(a) * 96) + '" r="1.6" fill="#8a5a2a" stroke="none"/>'; }
-    return s + '<circle class="draw" pathLength="1" r="22"/></g></svg>';
+    return s + '<circle class="draw" pathLength="1" r="22"/></g></g></svg>';
   }
   // strings of jasmine buds and small roses (Barat sehra)
   function sehraSVG(cls, w, h, n, short) {
@@ -721,6 +732,7 @@
   if (window.CARD_ART_ONLY) return;
 
   document.documentElement.setAttribute('data-theme', C.theme);
+  if (C.rangoli) document.documentElement.classList.add('rangoli');
   var root = document.documentElement.style;
   root.setProperty('--tex-img', 'url(' + TEX + ')');
   root.setProperty('--emboss', embossTile());

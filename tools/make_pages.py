@@ -94,6 +94,9 @@ import hashlib
 # a new version number whenever the style or script changes, so phones do not keep an old copy
 VER = hashlib.md5((ROOT / "assets/card.css").read_bytes() + (ROOT / "assets/card.js").read_bytes()).hexdigest()[:8]
 
+# a third Mehndi design: the same card with the rangoli filled in light colours
+EVENTS["mehndi-rangoli"] = dict(EVENTS["mehndi"], rangoli=True)
+
 for key, card in EVENTS.items():
     for lang in ("en", "ur"):
         e, t = card["event"], card["coverTime"]
