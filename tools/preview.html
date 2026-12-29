@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Makes the WhatsApp preview picture for one card: preview.html?e=mehndi (screenshot at 1200x630). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/card.css">
+<style>
+  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  .pv {
+    position: relative; width: 1120px; height: 560px; border-radius: 8px;
+    background: radial-gradient(ellipse at 50% 30%, var(--paper), var(--paper) 50%, var(--paper2));
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    outline: 1.5px solid var(--gold-soft); outline-offset: -14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    overflow: hidden;
+  }
+  .pv::before { content: ""; position: absolute; inset: 21px; border: 1px solid var(--gold-soft); opacity: .55; }
+  .pv .toran { position: absolute; top: 18px; left: 40px; width: 1040px; margin: 0; }
+  .pv .seal-big { width: 118px; height: 118px; filter: drop-shadow(0 5px 6px rgba(0,0,0,.3)); }
+  .pv .invited { margin: 10px 0 0; font-size: 17px; color: var(--ink-soft); }
+  .pv .ev { margin: 2px 0 0; display: flex; align-items: baseline; gap: 22px; }
+  .pv .ev .en { font-family: var(--font-caps); font-weight: 600; letter-spacing: .16em; font-size: 40px; color: var(--accent); }
+  .pv .ev .ur { font-size: 34px; color: var(--gold); line-height: 1.6; }
+  .pv .nm { margin: 0; font-family: var(--font-script); font-size: 104px; line-height: 1.05; color: var(--ink); }
+  .pv .nm .amp { color: var(--gold); font-size: 80px; }
+  .pv .dt { margin: 6px 0 0; display: flex; align-items: baseline; gap: 20px; font-size: 21px; color: var(--accent); }
+  .pv .dt .ur { font-size: 22px; color: var(--ink-soft); line-height: 1.8; }
+  .sprig-c { position: absolute; width: 150px; bottom: 16px; }
+  .sprig-c.l { left: 22px; }
+  .sprig-c.r { right: 22px; transform: scaleX(-1); }
+</style>
+</head>
+<body>
+<div class="pv" id="pv"></div>
+<script>window.CARD_ART_ONLY = true;</script>
+<script src="../assets/card.js"></script>
+<script>
+(async function () {
+  var e = new URLSearchParams(location.search).get('e') || 'barat';
+  var page = await (await fetch('../' + e + '/index.html')).text();
+  var C = JSON.parse(page.match(/window\.CARD = (.*?);<\/script>/)[1]);
+  document.documentElement.setAttribute('data-theme', C.theme);
+  var A = window.CardArt;
+  document.getElementById('pv').innerHTML =
+    '<div class="seal-big">' + A.seal() + '</div>' +
+    '<p class="invited caps">You are invited · <span class="ur">آپ مدعو ہیں</span></p>' +
+    '<p class="ev"><span class="en">' + C.event.en + '</span><span class="ur">' + C.event.ur + '</span></p>' +
+    '<p class="nm">Ahmad <span class="amp">&amp;</span> Bushra</p>' +
+    '<p class="dt"><span class="caps">' + C.dayEn + ' · ' + C.dateEn + '</span><span class="ur">' + C.dayUr + '، ' + C.dateUr + '</span></p>' +
+    '<div class="sprig-c l">' + A.sprig() + '</div><div class="sprig-c r">' + A.sprig() + '</div>';
+})();
+</script>
+</body>
+</html>
