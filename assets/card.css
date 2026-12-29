@@ -514,3 +514,158 @@ section.s { position: relative; padding: 64px 34px; text-align: center; }
 .cover.walima .c-names .n { font-size: clamp(52px, 16vw, 68px); }
 [data-theme="walima"] .s-cd { background: radial-gradient(ellipse at 50% 0, #f6d3da, #f0c2cc); }
 [data-theme="walima"] .flap > i { background-image: var(--emboss), linear-gradient(var(--c1), var(--c2)); background-size: 140px 140px, auto; background-blend-mode: normal; }
+
+/* =================== round 5: Mehndi Mela, Barat Royal, Walima Ivory =================== */
+[data-theme="mela"] {
+  --backdrop: #3a2414;
+  --paper: #fbf3e2; --paper2: #f3e4c2; --paper3: #ead6a8;
+  --ink: #4a2a16; --ink-soft: #7d5a3c; --accent: #a8361f; --gold: #b8862b; --gold-soft: #ddb768;
+  --line: rgba(168, 54, 31, .3);
+  --petal1: #f0a43a; --petal2: #ecc24f; --petal3: #e2582f;
+  --foil1: #c3253b; --foil2: #f2b134; --foil3: #1f8a8a;
+  --seal: #c3253b; --seal-hi: #f08a8a; --seal-dark: #6e0c18;
+  --btn: #a8361f; --btn-ink: #fff6e2; --name: #5a2a14; --shine: #f2b134;
+}
+[data-theme="royal"] {
+  --backdrop: #3a0a10;
+  --paper: #fcf6ea; --paper2: #f4e6cf; --paper3: #ead6b4;
+  --ink: #4a0f16; --ink-soft: #85595c; --accent: #8e1424; --gold: #b08a3e; --gold-soft: #dcc08a;
+  --line: rgba(176, 138, 62, .45);
+  --petal1: #b81f38; --petal2: #e0606c; --petal3: #8e1427;
+  --foil1: #8e1424; --foil2: #e0a0a8; --foil3: #c89c4a;
+  --seal: #8e1424; --seal-hi: #d0566a; --seal-dark: #4e0814;
+  --btn: #8e1424; --btn-ink: #fbefd2; --name: #6e0c18; --shine: #e9c46a;
+}
+[data-theme="ivory"] {
+  --backdrop: #2e2a22;
+  --paper: #fbf7ef; --paper2: #f3ebdc; --paper3: #e8dcc4;
+  --ink: #4a3d2a; --ink-soft: #8a7a5e; --accent: #9a7a3e; --gold: #b0904e; --gold-soft: #dcc69a;
+  --line: rgba(176, 144, 78, .4);
+  --petal1: #fffaf0; --petal2: #f3ead6; --petal3: #e6d8b8;
+  --foil1: #c9a45c; --foil2: #fbf1d8; --foil3: #2f6b55;
+  --seal: #c9a45c; --seal-hi: #f6e3a6; --seal-dark: #8a6a2c;
+  --btn: #2f6b55; --btn-ink: #fbf7ef; --name: #6b5228; --shine: #fff3c8;
+}
+
+/* openings: strands that part (Mela, Ivory) */
+.op-strands { background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, .15), rgba(0, 0, 0, .55)); }
+[data-theme="mela"] .op-strands { background: radial-gradient(ellipse at 50% 45%, #fbe9c4, #e9c27a); }
+[data-theme="ivory"] .op-strands { background: radial-gradient(ellipse at 50% 45%, #fffaf0, #e9dcc0); }
+.strands { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.strands .strand { transition: transform 1.5s cubic-bezier(.5, 0, .2, 1), opacity 1.2s ease .3s; transform-box: view-box; }
+.op.opening .strands .strand { transform: translateX(var(--dx)) rotate(var(--rot)); opacity: 0; }
+.op-strands.opening { background: transparent; transition: background .9s ease .3s; }
+.strand-tap, .royal-tap { position: absolute; left: 50%; top: 50%; z-index: 7; width: 260px; padding: 26px 18px; border: 0; border-radius: 20px; cursor: pointer; text-align: center; transform: translate(-50%, -50%); transition: opacity .5s, transform .6s; -webkit-tap-highlight-color: transparent; }
+.strand-tap span, .royal-tap span { display: block; }
+[data-theme="mela"] .strand-tap { background: rgba(251, 243, 226, .95); color: #5a2a14; box-shadow: 0 0 0 3px #c3253b, 0 0 0 7px #f2b134, 0 14px 30px rgba(0, 0, 0, .3); }
+[data-theme="ivory"] .strand-tap { background: rgba(251, 247, 239, .96); color: #6b5228; box-shadow: 0 0 0 1px #c9a45c, 0 0 0 6px rgba(201, 164, 92, .25), 0 14px 30px rgba(0, 0, 0, .18); }
+.strand-tap .st0, .royal-tap .st0 { font-size: 12px; letter-spacing: .4em; }
+.strand-tap .st1, .royal-tap .st1 { font-family: var(--font-script); font-size: 36px; line-height: 1.2; margin-top: 4px; }
+[dir="rtl"] .strand-tap .st1, [dir="rtl"] .royal-tap .st1 { font-family: var(--font-ur); font-size: 24px; line-height: 2; }
+.strand-tap .st2, .royal-tap .st2 { margin-top: 6px; font-size: 15px; font-style: italic; animation: breathe 2.4s ease-in-out infinite; }
+[dir="rtl"] .strand-tap .st2, [dir="rtl"] .royal-tap .st2 { font-style: normal; line-height: 2; }
+.op.opening .strand-tap, .op.open .royal-tap { opacity: 0; transform: translate(-50%, -60%) scale(.92); }
+
+/* opening: carved ivory doors (Royal) */
+.op-royal .door i { background: var(--emboss), linear-gradient(90deg, #f7efe0, #efe2c8 50%, #f7efe0); background-size: 120px 120px, auto; box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .25), inset 0 0 50px rgba(120, 90, 40, .25); }
+.op-royal .door i::before { inset: 26px 18px; border: 2px solid #c89c4a; box-shadow: inset 0 0 0 6px rgba(0, 0, 0, 0), inset 0 0 0 8px rgba(200, 156, 74, .5); border-radius: 80px 80px 6px 6px; }
+.op-royal .door.l i { border-right: 3px solid #c89c4a; }
+.op-royal .door.r i { border-left: 3px solid #c89c4a; }
+.op-royal.open { background: transparent; transition: background 0s .5s; }
+.op-royal .env-art { transition: opacity .8s ease; }
+.op-royal.open .env-art { opacity: 0; }
+.royal-tap { background: rgba(252, 246, 234, .96); color: #6e0c18; box-shadow: 0 0 0 2px #c89c4a, 0 0 0 7px rgba(200, 156, 74, .3), 0 16px 34px rgba(60, 10, 20, .35); }
+
+/* shared bits of the new covers */
+.date-row { display: flex; align-items: center; justify-content: center; gap: 0; margin: 16px 0 0; color: var(--ink); }
+.date-row span { padding: 4px 14px; font-size: 18px; font-style: italic; }
+.date-row .dr-mid { border-left: 1px solid var(--gold); border-right: 1px solid var(--gold); font-family: var(--font-caps); font-style: normal; font-size: 16px; letter-spacing: .08em; font-weight: 600; }
+[dir="rtl"] .date-row span { font-style: normal; font-size: 15px; line-height: 2; }
+[dir="rtl"] .date-row .dr-mid { font-family: var(--font-ur); letter-spacing: 0; font-size: 16px; }
+.verse { margin: 0; font-size: 26px; color: var(--gold); line-height: 1.6; }
+.verse-tr { margin: 0; font-size: 14px; font-style: italic; color: var(--ink-soft); }
+[dir="rtl"] .verse-tr { font-style: normal; line-height: 2; }
+
+/* Mehndi Mela cover */
+.cover.mela { background: radial-gradient(ellipse at 50% 45%, #fffaf0, #f6e8c8 60%, #ecd3a0); }
+.cover.mela .mela-bg { inset: 0; background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(190, 140, 60, .18)); }
+.cover.mela .mandala { left: 50%; top: 52%; width: 110%; transform: translate(-50%, -50%); opacity: .35; }
+.cover.mela .mela-top { left: 0; top: -10px; width: 100%; height: auto; z-index: 3; }
+.cover.mela .vg { width: 7%; z-index: 2; top: 8%; }
+.cover.mela .vg.l1 { left: 1%; } .cover.mela .vg.l2 { left: 8%; top: 12%; }
+.cover.mela .vg.r1 { right: 1%; } .cover.mela .vg.r2 { right: 8%; top: 12%; }
+.cover.mela .cover-text { top: 30%; bottom: 32%; }
+.cover.mela .c-kicker { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--ink-soft); }
+.cover.mela .c-title { font-size: 22px; color: var(--accent); }
+.cover.mela .c-names.three .n { font-size: clamp(42px, 13vw, 54px); }
+[dir="rtl"] .cover.mela .c-names.three .n { font-size: clamp(32px, 10vw, 40px); }
+.cover.mela .m-bed { width: 80%; left: 10%; bottom: -6%; z-index: 3; }
+.cover.mela .m-car { width: 36%; right: -8%; bottom: -3%; z-index: 4; }
+.cover.mela .raat { width: 24%; left: 2%; bottom: 12%; z-index: 4; }
+.cover.mela .signpost { width: 25%; left: 24%; bottom: 8%; z-index: 4; }
+.cover.mela .dhol { width: 34%; left: 6%; bottom: 2%; z-index: 5; }
+.cover.mela .diyas { width: 36%; right: 18%; bottom: 3%; z-index: 5; }
+.cover.mela .c-scroll { bottom: 1%; z-index: 6; }
+
+/* Barat Royal cover */
+.cover.royal { background: radial-gradient(ellipse at 50% 40%, #fffaf2, #f6ead6 55%, #ead3b6); }
+.cover.royal .royal-bg { inset: 0; background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .7), transparent 50%); }
+.cover.royal .royal-arch { left: 3%; top: 3%; width: 94%; height: 96%; z-index: 1; }
+.cover.royal .rr { z-index: 3; }
+.cover.royal .rr.tl { width: 44%; left: -12%; top: -6%; transform: rotate(150deg); }
+.cover.royal .rr.tr { width: 44%; right: -12%; top: -6%; transform: rotate(-150deg) scaleX(-1); }
+.cover.royal .rr.ml { width: 30%; left: -10%; top: 34%; transform: rotate(100deg); opacity: .95; }
+.cover.royal .rr.mr { width: 30%; right: -10%; top: 36%; transform: rotate(-100deg) scaleX(-1); opacity: .95; }
+.cover.royal .rr.bl { width: 46%; left: -14%; bottom: -8%; transform: scaleX(-1); }
+.cover.royal .rr.br { width: 44%; right: -12%; bottom: -7%; }
+.cover.show .rr.bloom { animation: fadeUp 1.8s ease forwards; }
+@keyframes fadeUp { from { opacity: 0; } to { opacity: 1; } }
+.cover.royal .cand { width: 13%; bottom: 30%; z-index: 2; }
+.cover.royal .cand.l { left: 10%; } .cover.royal .cand.r { right: 10%; }
+.cover.royal .couple-wrap { left: 50%; bottom: 2%; width: 50%; transform: translateX(-50%); z-index: 4; }
+.cover.show .couple-wrap.bloom { animation: coupleIn 2s cubic-bezier(.2, .7, .2, 1) .6s forwards; }
+@keyframes coupleIn { from { opacity: 0; transform: translate(-50%, 30px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.couple-wrap svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 10px rgba(60, 20, 10, .25)); }
+.cover.royal .cover-text { top: 19%; bottom: 40%; }
+.script-title { font-family: var(--font-script) !important; font-weight: 400 !important; font-size: 52px !important; letter-spacing: 0 !important; padding: 0 !important; line-height: 1.2; }
+[dir="rtl"] .script-title { font-family: var(--font-ur) !important; font-size: 34px !important; line-height: 2; }
+.cover.royal .c-names .n { font-size: clamp(46px, 14vw, 58px); }
+
+/* Walima Ivory cover */
+.cover.ivory { background: radial-gradient(ellipse at 50% 40%, #fffdf7, #f6efe2 55%, #e6d8bc); }
+.cover.ivory .ivory-bg { inset: 0; background: linear-gradient(90deg, rgba(220, 200, 160, .25), transparent 20%, transparent 80%, rgba(220, 200, 160, .25)); }
+.cover.ivory .ivory-top { left: 0; top: 0; width: 100%; height: 26%; z-index: 3; }
+.cover.ivory .ch { width: 30%; top: -2%; z-index: 2; opacity: .9; }
+.cover.ivory .ch svg { display: block; width: 100%; height: auto; }
+.cover.ivory .ch.l { left: 2%; } .cover.ivory .ch.r { right: 2%; }
+.cover.ivory .iv { z-index: 3; }
+.cover.ivory .lily { width: 28%; left: -6%; bottom: 14%; opacity: .9; }
+.cover.ivory .merian { width: 28%; right: -6%; bottom: 16%; opacity: .9; }
+.cover.ivory .rose1 { width: 42%; right: -10%; bottom: -6%; z-index: 5; }
+.cover.ivory .rose2 { width: 34%; left: 26%; bottom: -10%; transform: scaleX(-1); z-index: 5; }
+.cover.ivory .couple-wrap { left: 4%; bottom: 1%; width: 46%; transform: none; z-index: 4; }
+.cover.show.ivory .couple-wrap.bloom { animation: coupleIn2 2s cubic-bezier(.2, .7, .2, 1) .6s forwards; }
+@keyframes coupleIn2 { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.cover.ivory .gc { width: 9%; bottom: 3%; z-index: 6; }
+.cover.ivory .gc.a { right: 26%; } .cover.ivory .gc.b { right: 14%; width: 11%; } .cover.ivory .gc.c { right: 4%; width: 8%; }
+.cover.ivory .cover-text { top: 18%; bottom: 36%; }
+.serif-title { font-family: var(--font-caps) !important; font-size: 40px !important; letter-spacing: .2em !important; color: var(--gold) !important; }
+[dir="rtl"] .serif-title { font-family: var(--font-ur) !important; font-size: 34px !important; letter-spacing: 0 !important; }
+.cover.ivory .c-kicker { margin-top: -4px; font-size: 36px; }
+.cover.ivory .c-names .n { font-size: clamp(40px, 12vw, 50px); }
+.iv-details { list-style: none; margin: 12px auto 0; padding: 0; text-align: start; }
+.iv-details li { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+.iv-details .di { width: 26px; height: 26px; color: var(--gold); }
+.iv-details .di svg { width: 26px; height: 26px; }
+.iv-details .dk { display: block; font-size: 10px; color: var(--gold); }
+.iv-details .dv { display: block; font-size: 16px; color: var(--ink); line-height: 1.2; }
+[dir="rtl"] .iv-details .dk { font-size: 12px; } [dir="rtl"] .iv-details .dv { font-size: 14px; line-height: 1.9; }
+.date-row span { white-space: nowrap; padding: 4px 10px; font-size: 16px; }
+.date-row .dr-mid { font-size: 14px; }
+.couple-wrap .couple { position: relative; }
+.cover.royal .royal-arch { top: 9%; height: 90%; }
+.cover.royal .cover-text { top: 26%; bottom: 39%; }
+.cover.royal .c-names .n { font-size: clamp(40px, 12vw, 48px); line-height: 1.05; }
+[dir="rtl"] .cover.royal .c-names .n { font-size: clamp(32px, 10vw, 40px); line-height: 1.6; }
+.cover.royal .script-title { font-size: 44px !important; }
+.cover.royal .verse { font-size: 22px; }

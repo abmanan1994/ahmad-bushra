@@ -39,7 +39,10 @@
   var bg = {
     mehndi: 'background: radial-gradient(ellipse at 50% 45%, #fff9e8, #f6ebcb 55%, #e9d9a8);',
     barat: 'background: radial-gradient(ellipse at 50% 30%, rgba(232,92,96,.55), transparent 55%), repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 2px, transparent 2px 24px), radial-gradient(ellipse at 50% 40%, #b01c2c 0%, #7a0f1a 50%, #3e050c 100%);',
-    walima: 'background: linear-gradient(#fbe8ea, #f7dade 45%, #f2e2da);'
+    walima: 'background: linear-gradient(#fbe8ea, #f7dade 45%, #f2e2da);',
+    mela: 'background: radial-gradient(ellipse at 50% 45%, #fffaf0, #f6e8c8 60%, #ecd3a0);',
+    royal: 'background: radial-gradient(ellipse at 50% 40%, #fffaf2, #f6ead6 55%, #ead3b6);',
+    ivory: 'background: radial-gradient(ellipse at 50% 40%, #fffdf7, #f6efe2 55%, #e6d8bc);'
   }[C.theme];
   var art = {
     mehndi: '<div class="a" style="left:0;right:0;top:0">' + A.toran(1200, 100, 4).replace('class="layer toran"', 'style="width:1200px;display:block"') + '</div>' +
@@ -54,7 +57,14 @@
       '<div class="a" style="left:40px;bottom:40px;width:70px">' + A.cypress('x', 220).replace('class="layer x"', 'style="width:70px;display:block"') + '</div>' +
       '<div class="a" style="right:40px;bottom:40px;width:70px">' + A.cypress('x', 220).replace('class="layer x"', 'style="width:70px;display:block"') + '</div>' +
       im('barat-rose', 'width:300px;left:-40px;bottom:-110px;transform:scaleX(-1)') + im('barat-tulips-l', 'width:260px;right:-30px;bottom:-90px') +
-      im('barat-lemoyne', 'width:170px;left:150px;top:-60px;transform:rotate(160deg)') + im('barat-erica', 'width:120px;right:170px;top:-40px;transform:rotate(200deg)')
+      im('barat-lemoyne', 'width:170px;left:150px;top:-60px;transform:rotate(160deg)') + im('barat-erica', 'width:120px;right:170px;top:-40px;transform:rotate(200deg)'),
+    mela: '<div class="a" style="left:0;right:0;top:0">' + A.toran(1200, 110, 6).replace('class="layer toran"', 'style="width:1200px;display:block"') + '</div>' +
+      im('mehndi-carnation', 'width:280px;left:-40px;bottom:-70px') + im('mehndi-marigold', 'width:320px;left:170px;bottom:-110px') +
+      im('mehndi-marigold', 'width:320px;right:170px;bottom:-110px;transform:scaleX(-1)') + im('mehndi-geranium', 'width:250px;right:-30px;bottom:-50px'),
+    royal: im('barat-rose-red', 'width:300px;left:-70px;top:-90px;transform:rotate(150deg)') + im('barat-rose-red', 'width:300px;right:-70px;top:-90px;transform:rotate(-150deg) scaleX(-1)') +
+      im('barat-rose-red', 'width:320px;left:-60px;bottom:-140px;transform:scaleX(-1)') + im('barat-rose-red', 'width:300px;right:-60px;bottom:-130px'),
+    ivory: im('ivory-rose', 'width:300px;left:-60px;top:-80px;transform:rotate(150deg)') + im('ivory-rose', 'width:300px;right:-50px;bottom:-120px') +
+      im('ivory-lily', 'width:200px;left:20px;bottom:-60px') + im('ivory-merian', 'width:200px;right:250px;bottom:-90px')
   }[C.theme];
   var day = UR ? C.dayUr + '، ' + C.dateUr : C.dayEn + ' · ' + C.dateEn;
   var time = UR ? '، ' + C.coverTime.ur : ' · ' + C.coverTime.en;

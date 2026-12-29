@@ -96,6 +96,10 @@ VER = hashlib.md5((ROOT / "assets/card.css").read_bytes() + (ROOT / "assets/card
 
 # a third Mehndi design: the same card with the rangoli filled in light colours
 EVENTS["mehndi-rangoli"] = dict(EVENTS["mehndi"], rangoli=True)
+# round 5: three new designs (kind = which event; theme = which design)
+EVENTS["mehndi-mela"] = dict(EVENTS["mehndi"], theme="mela", kind="mehndi", rangoli=True, themeColor="#3a2414")
+EVENTS["barat-royal"] = dict(EVENTS["barat"], theme="royal", kind="barat", themeColor="#3a0a10")
+EVENTS["walima-ivory"] = dict(EVENTS["walima"], theme="ivory", kind="walima", themeColor="#2e2a22")
 
 for key, card in EVENTS.items():
     for lang in ("en", "ur"):

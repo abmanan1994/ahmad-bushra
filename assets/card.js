@@ -18,7 +18,8 @@
     { en: 'Iram', full: 'Iram Talib', parent: 'daughter of Haji Talib Hussain', ur: 'ارم طالب', urFirst: 'ارم', urParent: 'بنت حاجی طالب حسین' },
     { en: 'Ayesha', full: 'Ayesha Talib', parent: 'daughter of Haji Talib Hussain', ur: 'عائشہ طالب', urFirst: 'عائشہ', urParent: 'بنت حاجی طالب حسین' }
   ];
-  var IS_MEHNDI = C.theme === 'mehndi';
+  var KIND = C.kind || C.theme;   // which event (mehndi, barat, walima); C.theme is the design
+  var IS_MEHNDI = KIND === 'mehndi';
   var HOSTS = [{ en: 'Mr & Mrs Haji Talib Hussain', ur: 'جناب و بیگم حاجی طالب حسین' }, { en: 'Mr & Mrs Abdul Mannan', ur: 'جناب و بیگم عبدالمنان' }];
   var SISTERS = [
     { en: 'Hafsa Sabir', ur: 'حفصہ صابر' }, { en: 'Iqra Talib', ur: 'اقرا طالب' }, { en: 'Maryam Talib', ur: 'مریم طالب' },
@@ -345,9 +346,183 @@
       '<path class="seam-lit" d="M0 0 L195 470 L390 0 M0 844 L195 380 L390 844" fill="none" stroke="#ffe08a" stroke-width="2.5"/></svg>';
   }
 
+  /* ---------------- drawings for the round 5 designs (mela, royal, ivory) ---------------- */
+
+  // an embroidered mela umbrella hanging from a string
+  function umbrella(x, y, r, pal, seed, delay) {
+    var R = rng(seed), id = 'um' + seed, n = 8, s = '';
+    s += '<g class="sway" style="transform-origin:' + f(x) + 'px 0px;animation-delay:-' + f(delay) + 's">';
+    s += '<path d="M' + f(x) + ' 0 V' + f(y - r * .92) + '" stroke="#8a6a2c" stroke-width="1"/>';
+    var hem = [];
+    for (var i = 0; i <= n; i++) {
+      var a = Math.PI + i / n * Math.PI, hx = x + Math.cos(a) * r, hy = y + Math.sin(a) * r * .2 + r * .05;
+      hem.push([hx, hy]);
+    }
+    for (i = 0; i < n; i++) {
+      var p0 = hem[i], p1 = hem[i + 1], mx = (p0[0] + p1[0]) / 2;
+      var top = [x + (mx - x) * .05, y - r * .9];
+      s += '<path d="M' + f(top[0]) + ' ' + f(top[1]) + ' Q' + f(x + (p0[0] - x) * .72) + ' ' + f(y - r * .55) + ' ' + f(p0[0]) + ' ' + f(p0[1]) +
+        ' Q' + f(mx) + ' ' + f(p0[1] + r * .2) + ' ' + f(p1[0]) + ' ' + f(p1[1]) + ' Q' + f(x + (p1[0] - x) * .72) + ' ' + f(y - r * .55) + ' ' + f(top[0]) + ' ' + f(top[1]) + 'Z" fill="' + pal[i % pal.length] + '" stroke="#e9c46a" stroke-width="1.2"/>';
+      // mirror work and stitches on each panel
+      var cxp = x + (mx - x) * .62, cyp = y - r * .3;
+      s += '<circle cx="' + f(cxp) + '" cy="' + f(cyp) + '" r="' + f(r * .09) + '" fill="#f6ecd0" stroke="#e9c46a" stroke-width="1"/><circle cx="' + f(cxp) + '" cy="' + f(cyp) + '" r="' + f(r * .045) + '" fill="#bfe3ef"/>';
+      s += '<path d="M' + f(p0[0] + (p1[0] - p0[0]) * .2) + ' ' + f(p0[1] - 3) + ' Q' + f(mx) + ' ' + f(p0[1] + r * .12) + ' ' + f(p1[0] - (p1[0] - p0[0]) * .2) + ' ' + f(p1[1] - 3) + '" fill="none" stroke="#fff2c4" stroke-width="1.4" stroke-dasharray="1.5 3"/>';
+      // tassel at each point of the hem
+      s += '<path d="M' + f(p1[0]) + ' ' + f(p1[1]) + ' v' + f(r * .14) + '" stroke="#e9c46a" stroke-width="1"/><path d="M' + f(p1[0] - 3) + ' ' + f(p1[1] + r * .14) + ' h6 l-1 ' + f(r * .14) + ' h-4Z" fill="' + pal[(i + 2) % pal.length] + '"/>';
+    }
+    s += '<circle cx="' + f(x) + '" cy="' + f(y - r * .92) + '" r="' + f(r * .07) + '" fill="#e9c46a"/>';
+    s += '<path d="M' + f(x) + ' ' + f(y + r * .1) + ' V' + f(y + r * .5) + '" stroke="#e9c46a" stroke-width="1.5"/><path d="M' + f(x - 5) + ' ' + f(y + r * .5) + ' h10 l-2 ' + f(r * .3) + ' h-6Z" fill="#c3253b"/>';
+    return s + '</g>';
+  }
+  function melaTop(w) {
+    var PALS = [['#1f8a8a', '#c3253b', '#f2b134', '#1f8a8a', '#e2582f'], ['#c3253b', '#f2b134', '#6b2f8a', '#e2582f'], ['#e2582f', '#1f8a8a', '#c3253b', '#f2b134'], ['#6b2f8a', '#f2b134', '#1f8a8a', '#c3253b']];
+    var s = '<svg class="layer mela-top" viewBox="0 0 ' + w + ' 330" aria-hidden="true">';
+    // string lights behind
+    for (var k = 0; k < 2; k++) {
+      var y0 = 40 + k * 70, sag = 50;
+      s += '<path d="M0 ' + y0 + ' Q' + w / 2 + ' ' + (y0 + sag * 2) + ' ' + w + ' ' + y0 + '" fill="none" stroke="#8a6a2c" stroke-width=".8" opacity=".6"/>';
+      for (var i = 0; i <= 18; i++) {
+        var t = i / 18, u = 1 - t, x = t * w, yy = u * u * y0 + 2 * u * t * (y0 + sag * 2) + t * t * y0;
+        s += '<circle class="twinkle" style="animation-delay:-' + f((i * .37 + k) % 2.2) + 's" cx="' + f(x) + '" cy="' + f(yy + 4) + '" r="5" fill="url(#gBulbM)"/><circle cx="' + f(x) + '" cy="' + f(yy + 4) + '" r="1.4" fill="#fffef4"/>';
+      }
+    }
+    s += '<defs><radialGradient id="gBulbM" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf0"/><stop offset=".35" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>';
+    s += umbrella(70, 120, 66, PALS[0], 1, 0) + umbrella(320, 112, 70, PALS[1], 2, 1.3) + umbrella(196, 60, 58, PALS[2], 3, 2.1) +
+      umbrella(-6, 220, 54, PALS[3], 4, .7) + umbrella(396, 226, 56, PALS[0], 5, 1.9) + umbrella(196, 196, 44, PALS[3], 6, 2.8);
+    return s + '</svg>';
+  }
+  // a vertical string of marigolds
+  function vgarland(cls, len, seed) {
+    var s = '<svg class="layer ' + cls + '" viewBox="0 0 24 ' + (len + 40) + '" aria-hidden="true"><defs>' +
+      '<radialGradient id="vg1' + seed + '" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd77a"/><stop offset=".6" stop-color="#f0a43a"/><stop offset="1" stop-color="#d0731e"/></radialGradient>' +
+      '<radialGradient id="vg2' + seed + '" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff0a6"/><stop offset=".6" stop-color="#ecc24f"/><stop offset="1" stop-color="#c99a2c"/></radialGradient></defs>' +
+      '<g class="sway" style="transform-origin:12px 0px;animation-delay:-' + seed + 's"><path d="M12 0 V' + len + '" stroke="#7d8a4f" stroke-width="1"/>';
+    for (var y = 8, j = 0; y < len; y += 9.5, j++) s += '<circle cx="12" cy="' + y + '" r="6" fill="url(#vg' + (j % 4 < 2 ? 1 : 2) + seed + ')"/>';
+    return s + '<path d="M8 ' + len + ' h8 l-1 22 h-6Z" fill="#c3253b"/><circle cx="12" cy="' + len + '" r="3" fill="#e9c46a"/></g></svg>';
+  }
+  function dhol() {
+    return '<svg class="layer dhol" viewBox="0 0 220 110" aria-hidden="true"><defs><linearGradient id="dhW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset=".5" stop-color="#a8652e"/><stop offset="1" stop-color="#6e3d16"/></linearGradient></defs>' +
+      '<path d="M28 18 Q110 0 192 18 V92 Q110 110 28 92Z" fill="url(#dhW)"/>' +
+      '<path d="M44 16 L60 94 L76 15 L92 95 L108 14 L124 95 L140 15 L156 94 L172 16" fill="none" stroke="#f4e2b0" stroke-width="2"/>' +
+      '<path d="M28 30 Q110 14 192 30 M28 80 Q110 96 192 80" fill="none" stroke="#c3253b" stroke-width="5"/>' +
+      '<ellipse cx="28" cy="55" rx="16" ry="38" fill="#f1e2c4" stroke="#6e3d16" stroke-width="3"/><ellipse cx="192" cy="55" rx="16" ry="38" fill="#f1e2c4" stroke="#6e3d16" stroke-width="3"/>' +
+      '<circle cx="66" cy="22" r="4" fill="#e2582f"/><circle cx="150" cy="22" r="4" fill="#1f8a8a"/><circle cx="108" cy="102" r="4" fill="#f2b134"/></svg>';
+  }
+  function signpost() {
+    var words = UR ? ['رقص', 'موسیقی', 'مستی', 'مہندی', 'محبت'] : ['Dance', 'Music', 'Masti', 'Mehndi', 'Love'];
+    var cols = ['#6b2f8a', '#2f7a46', '#c3253b', '#c94a6a', '#2a6fb0'];
+    var s = '<svg class="layer signpost" viewBox="0 0 150 250" aria-hidden="true"><rect x="68" y="10" width="10" height="240" rx="2" fill="#7a5530"/>';
+    words.forEach(function (w, i) {
+      var y = 20 + i * 40, left = i % 2;
+      var d = left ? 'M14 ' + y + ' H130 V' + (y + 30) + ' H14 L2 ' + (y + 15) + 'Z' : 'M18 ' + y + ' H134 L146 ' + (y + 15) + ' L134 ' + (y + 30) + ' H18Z';
+      s += '<path d="' + d + '" fill="' + cols[i] + '" stroke="#e9c46a" stroke-width="1.6"/>' +
+        '<text x="74" y="' + (y + (UR ? 22 : 21)) + '" text-anchor="middle" font-family="' + (UR ? 'Noto Nastaliq Urdu' : 'Great Vibes, cursive') + '" font-size="' + (UR ? 13 : 19) + '" fill="#fff6dc">' + w + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function raatBoard() {
+    return '<svg class="layer raat" viewBox="0 0 120 170" aria-hidden="true"><path d="M8 168 V50 Q8 8 60 6 Q112 8 112 50 V168Z" fill="#c3253b"/>' +
+      '<path d="M18 160 V54 Q18 18 60 16 Q102 18 102 54 V160Z" fill="#f6d36a"/><path d="M18 160 V54 Q18 18 60 16 Q102 18 102 54 V160Z" fill="none" stroke="#2f7a46" stroke-width="2" stroke-dasharray="3 3"/>' +
+      '<text x="60" y="' + (UR ? 86 : 82) + '" text-anchor="middle" font-family="' + (UR ? 'Noto Nastaliq Urdu' : 'Great Vibes, cursive') + '" font-size="' + (UR ? 17 : 24) + '" fill="#7a1628">' + (UR ? 'مہندی کی' : 'Mehndi') + '</text>' +
+      '<text x="60" y="' + (UR ? 120 : 112) + '" text-anchor="middle" font-family="' + (UR ? 'Noto Nastaliq Urdu' : 'Great Vibes, cursive') + '" font-size="' + (UR ? 17 : 24) + '" fill="#7a1628">' + (UR ? 'رات' : 'ki Raat') + '</text>' +
+      '<circle cx="60" cy="140" r="6" fill="#c3253b"/><circle cx="44" cy="140" r="4" fill="#2f7a46"/><circle cx="76" cy="140" r="4" fill="#2f7a46"/></svg>';
+  }
+  // strands that hang over the whole screen and part on opening (marigold or white flowers)
+  function strands(kind, n) {
+    var R = rng(kind === 'white' ? 77 : 55), w = 390, h = 844, s = '<svg class="strands" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">';
+    for (var k = 0; k < n; k++) {
+      var x = (k + .5) * w / n, dx = (x - w / 2) * 1.3, rot = (x - w / 2) / (w / 2) * 14;
+      var g = '<g class="strand" style="transform-origin:' + f(x) + 'px 0px;--dx:' + f(dx) + 'px;--rot:' + f(rot) + 'deg"><path d="M' + f(x) + ' 0 V' + h + '" stroke="' + (kind === 'white' ? '#c8b98a' : '#6f7d45') + '" stroke-width=".8" vector-effect="non-scaling-stroke"/>';
+      var gap = kind === 'white' ? 9 + R() * 3 : 10.5, y0 = R() * 10;
+      for (var y = y0, j = 0; y < h; y += gap, j++) {
+        if (kind === 'white') {
+          g += j % 9 === 4 ? '<ellipse cx="' + f(x + 3) + '" cy="' + f(y) + '" rx="4" ry="2" fill="#9cb98a" transform="rotate(30 ' + f(x + 3) + ' ' + f(y) + ')"/>' :
+            '<circle cx="' + f(x + (j % 2 ? 1.5 : -1.5)) + '" cy="' + f(y) + '" r="' + f(3.4 + R() * 1.4) + '" fill="#fffdf6" stroke="#eadfc8" stroke-width=".5"/>';
+        } else {
+          g += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="5.4" fill="' + (j % 4 < 2 ? '#f0a43a' : '#ecc24f') + '"/><circle cx="' + f(x - 1.4) + '" cy="' + f(y - 1.4) + '" r="1.8" fill="#fff" opacity=".35"/>';
+        }
+      }
+      s += g + '</g>';
+    }
+    return s + '</svg>';
+  }
+  // a carved Mughal arch in gold for the Royal Barat
+  function royalArch() {
+    var cusp = 'M40 840 V330 C40 300 52 286 66 280 C62 258 74 240 92 236 C92 212 108 198 128 198 C134 176 156 166 176 172 C184 150 206 140 226 146 C246 140 268 150 276 172 C296 166 318 176 324 198 C344 198 360 212 360 236 C378 240 390 258 386 280 C400 286 412 300 412 330 V840';
+    return '<svg class="layer royal-arch" viewBox="0 0 452 840" preserveAspectRatio="none" aria-hidden="true"><defs>' +
+      '<linearGradient id="raG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".4" stop-color="#c89c4a"/><stop offset=".7" stop-color="#f3d98e"/><stop offset="1" stop-color="#a07a2e"/></linearGradient></defs>' +
+      '<path d="' + cusp + '" fill="none" stroke="url(#raG)" stroke-width="14" vector-effect="non-scaling-stroke" opacity=".95"/>' +
+      '<path d="' + cusp + '" fill="none" stroke="#fff4d6" stroke-width="2" stroke-dasharray="1 5" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + cusp.replace(/40 840 V330/, '58 840 V334').replace(/412 330 V840/, '394 334 V840') + '" fill="none" stroke="url(#raG)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  // a drawn couple, front view (Barat): bride in red, groom in a cream sherwani and turban
+  function coupleFront() {
+    return '<svg class="layer couple" viewBox="0 0 220 330" aria-hidden="true"><defs>' +
+      '<linearGradient id="cpR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b01c2c"/><stop offset="1" stop-color="#6e0c18"/></linearGradient>' +
+      '<linearGradient id="cpS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4e6c4"/><stop offset=".5" stop-color="#e6d0a0"/><stop offset="1" stop-color="#cdb27a"/></linearGradient></defs>' +
+      // groom
+      '<path d="M146 314 l-6 14 h20 l2 -14Z M164 314 l2 14 h20 l-6 -14Z" fill="#c89c4a"/>' +
+      '<path d="M144 200 L146 316 H160 L164 214 L168 316 H182 L184 200Z" fill="#efe3c6"/>' +
+      '<path d="M138 92 Q164 80 190 92 L198 208 Q164 220 130 208Z" fill="url(#cpS)"/>' +
+      '<path d="M164 94 V214" stroke="#c89c4a" stroke-width="1.6" stroke-dasharray="2 6"/><path d="M130 206 Q164 218 198 206" stroke="#c89c4a" stroke-width="3" fill="none"/>' +
+      '<path d="M190 96 Q200 140 194 182" stroke="url(#cpS)" stroke-width="14" fill="none" stroke-linecap="round"/>' +
+      '<path d="M140 98 Q122 132 112 150" stroke="url(#cpS)" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+      '<rect x="157" y="72" width="14" height="16" fill="#e2b48e"/><ellipse cx="164" cy="60" rx="15" ry="18" fill="#e9bf98"/>' +
+      '<path d="M146 52 Q164 26 182 52 Q182 40 164 34 Q146 40 146 52Z" fill="#c3253b"/><path d="M147 50 Q164 40 181 50" stroke="#e9c46a" stroke-width="2" fill="none"/>' +
+      '<path d="M164 34 Q172 14 186 8 Q176 22 172 36Z" fill="#e9c46a"/><circle cx="164" cy="40" r="3" fill="#f6ecd0"/>' +
+      // bride
+      '<path d="M30 318 Q42 200 62 150 L104 150 Q124 200 136 318Z" fill="url(#cpR)"/>' +
+      '<path d="M34 312 Q84 326 132 312" stroke="#e9c46a" stroke-width="5" fill="none"/><path d="M44 270 Q84 280 124 270 M54 230 Q84 238 114 230" stroke="#e9c46a" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>' +
+      '<path d="M62 100 Q84 92 104 100 L106 152 H60Z" fill="#9c1626"/>' +
+      '<path d="M104 106 Q116 128 116 150" stroke="#9c1626" stroke-width="11" fill="none" stroke-linecap="round"/>' +
+      '<rect x="78" y="82" width="12" height="14" fill="#e2b48e"/><ellipse cx="84" cy="70" rx="14" ry="17" fill="#e9bf98"/>' +
+      '<path d="M84 46 Q54 52 52 100 Q40 190 30 316 Q22 320 18 312 Q34 200 40 120 Q44 60 84 44 Q118 52 116 92 Q104 58 84 52Z" fill="#a8192b" opacity=".95"/>' +
+      '<path d="M84 46 Q54 52 52 100 Q40 190 30 316" stroke="#e9c46a" stroke-width="2.4" fill="none"/>' +
+      '<path d="M74 96 Q84 104 94 96" stroke="#e9c46a" stroke-width="3" fill="none"/><circle cx="84" cy="56" r="3" fill="#e9c46a"/>' +
+      '<circle cx="114" cy="152" r="5" fill="#e9bf98"/><circle cx="114" cy="152" r="5" fill="none" stroke="#e9c46a" stroke-width="1.2"/></svg>';
+  }
+  // a drawn couple from behind (Walima): bride with a long emerald dupatta
+  function coupleBack() {
+    return '<svg class="layer couple" viewBox="0 0 240 330" aria-hidden="true"><defs>' +
+      '<linearGradient id="cbE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6b55"/><stop offset="1" stop-color="#123a2c"/></linearGradient>' +
+      '<linearGradient id="cbB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c7a6"/><stop offset="1" stop-color="#b8a27e"/></linearGradient></defs>' +
+      // groom in a beige suit
+      '<path d="M128 214 L132 318 H146 L150 230 L154 318 H168 L170 214Z" fill="#a8946f"/><path d="M128 316 h20 v8 h-22Z M152 316 h18 l2 8 h-20Z" fill="#3a2a1e"/>' +
+      '<path d="M122 96 Q148 84 176 96 L180 220 Q148 228 118 220Z" fill="url(#cbB)"/><path d="M148 100 V222" stroke="#9c8762" stroke-width="1.2"/>' +
+      '<path d="M122 100 Q114 150 118 196" stroke="url(#cbB)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M176 100 Q186 150 180 196" stroke="url(#cbB)" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+      '<rect x="142" y="76" width="13" height="14" fill="#d8a982"/><ellipse cx="148" cy="62" rx="15" ry="17" fill="#2a1c14"/>' +
+      // bride: lehenga, hair, and an emerald dupatta flowing into a long trail
+      '<path d="M50 318 Q60 210 78 160 L108 160 Q118 210 122 318Z" fill="#efe3c8"/><path d="M56 300 Q86 310 118 300" stroke="#c89c4a" stroke-width="2" fill="none" stroke-dasharray="3 3"/>' +
+      '<ellipse cx="94" cy="76" rx="13" ry="16" fill="#2a1c14"/>' +
+      '<path d="M94 58 Q70 64 66 110 Q58 200 40 270 Q20 310 2 326 Q60 330 118 324 Q114 250 112 170 Q114 92 94 58Z" fill="url(#cbE)"/>' +
+      '<path d="M94 58 Q70 64 66 110 Q58 200 40 270 Q20 310 2 326" stroke="#d9b45e" stroke-width="2.6" fill="none"/>' +
+      '<path d="M30 300 l6 -4 M48 260 l6 -3 M60 210 l6 -2 M70 160 l6 -1 M86 300 l5 -4 M96 250 l5 -3" stroke="#d9b45e" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M114 150 Q124 170 132 172" stroke="#efe3c8" stroke-width="8" fill="none" stroke-linecap="round"/></svg>';
+  }
+  function glassCandle(cls) {
+    return '<svg class="layer ' + cls + '" viewBox="0 0 50 90" aria-hidden="true"><defs><radialGradient id="gcH" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#fff3c8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="25" cy="34" r="26" fill="url(#gcH)" class="pulse"/>' +
+      '<rect x="6" y="20" width="38" height="66" rx="6" fill="rgba(255,240,210,.35)" stroke="#d9c08a" stroke-width="1.5"/>' +
+      '<rect x="16" y="44" width="18" height="38" rx="2" fill="#fffaf0"/><path class="flicker" d="M25 28 C29 34 29 39 25 42 C21 39 21 34 25 28Z" fill="#ffc94a"/>' +
+      '<path d="M8 30 Q25 24 42 30" stroke="#f3e2b4" stroke-width="1" fill="none"/></svg>';
+  }
+
   /* ---------------- openings ---------------- */
   function opening() {
     var E = C.event;
+    if (C.theme === 'mela' || C.theme === 'ivory') {
+      return '<div class="op op-strands" id="op"><div class="op-box">' + strands(C.theme === 'mela' ? 'marigold' : 'white', C.theme === 'mela' ? 26 : 26) +
+        '<button class="strand-tap" id="opener" type="button" aria-label="' + esc(T.tap) + '"><span class="st0 caps">' + esc(L(E)) + '</span><span class="st1">' + esc(T.couple) + '</span>' + ornament() + '<span class="st2">' + esc(T.tap) + '</span></button>' +
+      '</div></div>';
+    }
+    if (C.theme === 'royal') {
+      return '<div class="op op-doors op-royal" id="op"><div class="op-box">' +
+        '<div class="door l"><i></i><span class="knob"></span></div><div class="door r"><i></i><span class="knob"></span></div>' +
+        img('barat-rose-red', 'env-art', ' style="width:46%;left:-12%;top:-4%;transform:rotate(150deg);z-index:6"') + img('barat-rose-red', 'env-art', ' style="width:46%;right:-12%;top:-4%;transform:rotate(-150deg) scaleX(-1);z-index:6"') +
+        img('barat-rose-red', 'env-art', ' style="width:48%;left:-14%;bottom:-6%;transform:scaleX(-1);z-index:6"') + img('barat-rose-red', 'env-art', ' style="width:46%;right:-12%;bottom:-6%;z-index:6"') +
+        '<button class="royal-tap" id="opener" type="button" aria-label="' + esc(T.tap) + '"><span class="st0 caps">' + esc(L(E)) + '</span><span class="st1">' + esc(T.couple) + '</span><span class="st2">' + esc(T.tap) + '</span></button>' +
+      '</div></div>';
+    }
     if (C.theme === 'mehndi') {
       var tag = '<svg viewBox="0 0 200 236" aria-hidden="true"><path d="M100 4 C112 4 116 14 126 16 C140 18 150 10 160 18 C170 26 164 38 172 48 C182 60 196 62 196 80 V196 C196 214 182 216 172 226 C164 232 150 228 140 232 C126 236 112 232 100 232 C88 232 74 236 60 232 C50 228 36 232 28 226 C18 216 4 214 4 196 V80 C4 62 18 60 28 48 C36 38 30 26 40 18 C50 10 60 18 74 16 C84 14 88 4 100 4Z" fill="#f7ecd2" stroke="#c9a454" stroke-width="2"/>' +
         '<path d="M100 14 C110 14 114 22 124 24 C136 26 146 19 154 26 C162 33 157 43 164 52 C173 62 186 65 186 82 V194 C186 208 174 210 166 218 C158 224 146 220 138 224 C126 227 112 224 100 224 C88 224 74 227 62 224 C54 220 42 224 34 218 C26 210 14 208 14 194 V82 C14 65 27 62 36 52 C43 43 38 33 46 26 C54 19 64 26 76 24 C86 22 90 14 100 14Z" fill="none" stroke="#c9a454" stroke-width=".8" stroke-dasharray="2 3"/>' +
@@ -380,6 +555,7 @@
   /* ---------------- cover ---------------- */
   function cover() {
     var E = C.event, t = C.theme;
+    if (t === 'mela' || t === 'royal' || t === 'ivory') return cover5();
     var dateLine = UR ? C.dayUr + '، ' + C.dateUr : C.dayEn + ' · ' + C.dateEn;
     var text = '<div class="cover-text">' +
       '<p class="c-bism ar" lang="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>' +
@@ -388,7 +564,7 @@
       (IS_MEHNDI
         ? '<p class="c-names three"><span class="n">' + esc(UR ? MEHNDI[0].urFirst : MEHNDI[0].en) + '</span><span class="n">' + esc(UR ? MEHNDI[1].urFirst : MEHNDI[1].en) + '</span><span class="amp">' + esc(T.and) + '</span><span class="n">' + esc(UR ? MEHNDI[2].urFirst : MEHNDI[2].en) + '</span></p>'
         : '<p class="c-names"><span class="n">' + esc(UR ? P.groom.urFirst : P.groom.en) + '</span><span class="amp">' + esc(T.and) + '</span><span class="n">' + esc(UR ? P.bride.urFirst : P.bride.en) + '</span></p>') +
-      (t === 'walima' ? '<p class="c-also">' + esc(UR ? 'ہمراہ ارم اور عائشہ کی شادی' : 'with the weddings of Iram & Ayesha') + '</p>' : '') +
+      (KIND === 'walima' ? '<p class="c-also">' + esc(UR ? 'ہمراہ ارم اور عائشہ کی شادی' : 'with the weddings of Iram & Ayesha') + '</p>' : '') +
       '<p class="c-date caps">' + esc(dateLine) + '</p>' +
       '<p class="c-time">' + esc(L(C.coverTime)) + '</p>' +
     '</div><p class="c-scroll">' + esc(T.scroll) + '<i></i></p>';
@@ -415,11 +591,70 @@
       text + '</section>';
   }
 
+  function cover5() {
+    var E = C.event, t = C.theme;
+    var day = UR ? C.dayUr : C.dayEn, date = UR ? C.dateUr : C.dateEn, time = L(C.coverTime);
+    var names = IS_MEHNDI
+      ? '<p class="c-names three"><span class="n">' + esc(UR ? 'احمد' : 'Ahmad') + '</span><span class="n">' + esc(UR ? 'ارم' : 'Iram') + '</span><span class="amp">' + esc(T.and) + '</span><span class="n">' + esc(UR ? 'عائشہ' : 'Ayesha') + '</span></p>'
+      : '<p class="c-names"><span class="n">' + esc(UR ? P.groom.urFirst : P.groom.en) + '</span><span class="amp">' + esc(T.and) + '</span><span class="n">' + esc(UR ? P.bride.urFirst : P.bride.en) + '</span></p>';
+    var dateRow = '<div class="date-row"><span>' + esc(day) + '</span><span class="dr-mid">' + esc(date) + '</span><span>' + esc(time) + '</span></div>';
+    var verse = '<p class="verse ar" lang="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</p><p class="verse-tr">' + esc(UR ? 'اور ہم نے تمہیں جوڑوں میں پیدا کیا' : 'And We created you in pairs') + '</p>';
+    var scroll = '<p class="c-scroll">' + esc(T.scroll) + '<i></i></p>';
+    if (t === 'mela') {
+      return '<section class="cover mela" id="cover"><div class="layer mela-bg"></div>' + mandalaSVG() + melaTop(390) +
+        vgarland('vg l1', 430, 1) + vgarland('vg l2', 330, 2) + vgarland('vg r1', 430, 3) + vgarland('vg r2', 330, 4) +
+        '<div class="cover-text">' +
+          '<p class="c-kicker">' + esc(UR ? 'آپ کو دعوت دی جاتی ہے' : "You're cordially invited to the") + '</p>' +
+          '<h1 class="c-title">' + esc(UR ? 'مہندی کی رات' : 'Mehndi Night') + '</h1>' +
+          names + dateRow +
+        '</div>' +
+        img('mehndi-marigold', 'layer m-bed bloom d2') + raatBoard() + signpost() + dhol() + diyasSVG() + img('mehndi-carnation', 'layer m-car bloom d1 breeze') + scroll + '</section>';
+    }
+    if (t === 'royal') {
+      return '<section class="cover royal" id="cover"><div class="layer royal-bg"></div>' + royalArch() +
+        candelabra('cand l') + candelabra('cand r') + '<svg width="0" height="0" style="position:absolute">' + chandelier().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg>' +
+        img('barat-rose-red', 'layer rr tl bloom d1') + img('barat-rose-red', 'layer rr tr bloom d1') + img('barat-rose-red', 'layer rr ml bloom d2') + img('barat-rose-red', 'layer rr mr bloom d2') +
+        img('barat-rose-red', 'layer rr bl bloom d3') + img('barat-rose-red', 'layer rr br bloom d3') +
+        '<div class="layer couple-wrap bloom d2">' + coupleFront() + '</div>' +
+        '<div class="cover-text">' + verse +
+          '<h1 class="c-title script-title">' + esc(UR ? 'بارات' : 'Barat Ceremony') + '</h1>' +
+          names + dateRow +
+        '</div>' + scroll + '</section>';
+    }
+    // ivory Walima
+    var drape = '<svg class="layer ivory-top" viewBox="0 0 390 260" preserveAspectRatio="none" aria-hidden="true">';
+    var R = rng(91);
+    for (var k = 0; k < 44; k++) {
+      var x = (k + .5) * 390 / 44, len = 60 + Math.abs(Math.sin(k * .7)) * 120 + R() * 60;
+      drape += '<g class="sway" style="transform-origin:' + f(x) + 'px 0px;animation-delay:-' + f(R() * 4) + 's"><path d="M' + f(x) + ' 0 V' + f(len) + '" stroke="#c8b98a" stroke-width=".5" vector-effect="non-scaling-stroke"/>';
+      for (var y = 4 + R() * 6, j = 0; y < len; y += 7 + R() * 3, j++) drape += '<circle cx="' + f(x + (j % 2 ? 1.6 : -1.6)) + '" cy="' + f(y) + '" r="' + f(2.6 + R() * 1.6 * (y / len + .4)) + '" fill="' + (j % 7 === 3 ? '#a9c39a' : '#fffdf6') + '" stroke="#eadfc8" stroke-width=".4"/>';
+      drape += '</g>';
+    }
+    drape += '</svg>';
+    var ico = function (svg, label, val) { return '<li><span class="di">' + svg + '</span><span><span class="dk caps">' + esc(label) + '</span><span class="dv">' + esc(val) + '</span></span></li>'; };
+    var V = C.venue;
+    return '<section class="cover ivory" id="cover"><div class="layer ivory-bg"></div>' +
+      '<div class="layer ch l">' + chandelier() + '</div><div class="layer ch r">' + chandelier() + '</div>' + drape +
+      img('ivory-lily', 'layer iv lily bloom d2 breeze') + img('ivory-merian', 'layer iv merian bloom d3 breeze2') +
+      img('ivory-rose', 'layer iv rose1 bloom d1') + img('ivory-rose', 'layer iv rose2 bloom d2') +
+      '<div class="layer couple-wrap bloom d2">' + coupleBack() + '</div>' + glassCandle('gc a') + glassCandle('gc b') + glassCandle('gc c') +
+      '<div class="cover-text">' + verse +
+        '<h1 class="c-title serif-title">' + esc(UR ? 'دعوتِ ولیمہ' : 'WALIMA') + '</h1>' +
+        (UR ? '' : '<p class="c-kicker">Ceremony</p>') + names +
+        '<p class="c-also">' + esc(UR ? 'ہمراہ ارم اور عائشہ کی شادی' : 'with the weddings of Iram & Ayesha') + '</p>' +
+        '<ul class="iv-details">' + ico(ICON.cal, T.date || (UR ? 'تاریخ' : 'Date'), day + (UR ? '، ' : ', ') + date) + ico(ICON.clock.replace('class="s-icon" ', ''), UR ? 'وقت' : 'Time', time) +
+          (V ? ico(ICON.pin.replace('class="s-icon" ', ''), UR ? 'مقام' : 'Venue', L(V)) : '') + '</ul>' +
+      '</div>' + scroll + '</section>';
+  }
+
   /* ---------------- sections ---------------- */
   function corner(name, style) { return img(name, 'corner-art', ' style="' + style + '"'); }
   var CORNERS = {
     mehndi: [corner('mehndi-geranium', 'width:120px;right:-34px;top:-20px;transform:rotate(-12deg)'), corner('mehndi-carnation', 'width:96px;left:-52px;bottom:-60px'), corner('mehndi-marigold', 'width:180px;right:-50px;bottom:-40px;opacity:.75')],
     barat: [corner('barat-rose-red', 'width:120px;right:-40px;top:30px;transform:rotate(-20deg)'), '', corner('barat-rose-red', 'width:120px;right:-34px;bottom:-30px;transform:scaleX(-1)')],
+    mela: [corner('mehndi-geranium', 'width:120px;right:-34px;top:-20px;transform:rotate(-12deg)'), corner('mehndi-carnation', 'width:96px;left:-52px;bottom:-60px'), corner('mehndi-marigold', 'width:180px;right:-50px;bottom:-40px;opacity:.75')],
+    royal: [corner('barat-rose-red', 'width:120px;right:-40px;top:30px;transform:rotate(-20deg)'), '', corner('barat-rose-red', 'width:120px;right:-34px;bottom:-30px;transform:scaleX(-1)')],
+    ivory: [corner('ivory-rose', 'width:130px;right:-40px;top:-10px;transform:rotate(-14deg)'), corner('ivory-merian', 'width:90px;left:-40px;bottom:-56px'), corner('ivory-rose', 'width:120px;right:-36px;bottom:-30px;transform:scaleX(-1)')],
     walima: [corner('barat-tulips-l', 'width:130px;right:-40px;top:-20px;transform:rotate(-10deg)'), corner('barat-erica', 'width:76px;left:-40px;bottom:-56px'), corner('barat-lemoyne', 'width:120px;right:-36px;bottom:-30px;transform:scaleX(-1)')]
   }[C.theme];
 
@@ -429,13 +664,13 @@
       return '<p class="person rv"><span class="n">' + esc(UR ? p.ur : p.en) + '</span>' + (UR ? '' : '<span class="full caps">' + esc(p.full) + '</span>') +
         '<span class="parent">' + esc(UR ? p.urParent : p.parent) + '</span></p>';
     };
-    var GL = C.theme === 'barat' ? garland : function () { return ''; };
+    var GL = (C.theme === 'barat' || C.theme === 'royal') ? garland : function () { return ''; };
     var welcome = '<section class="s s-welcome">' + GL(41) + CORNERS[0] +
       '<h2 class="s-title write rv">' + esc(T.welcome) + '</h2>' + ornament() +
       '<p class="p rv">' + words(L(C.welcome)) + '</p>' +
       (IS_MEHNDI ? MEHNDI.map(person).join(ornament())
         : person(P.groom) + '<p class="with rv">' + esc(T.with) + '</p>' + person(P.bride)) +
-      (C.theme === 'walima' ? '<h3 class="s-title write rv" style="font-size:' + (UR ? '22px' : '34px') + ';margin-top:36px">' + esc(T.alsoTitle) + '</h3>' +
+      (KIND === 'walima' ? '<h3 class="s-title write rv" style="font-size:' + (UR ? '22px' : '34px') + ';margin-top:36px">' + esc(T.alsoTitle) + '</h3>' +
         DAUGHTERS.map(function (d) {
           return '<div class="couple-sm rv"><span class="n">' + esc(L(d.bride)) + '</span><span class="parent">' + esc(L(d.bp)) + '</span>' +
             '<p class="with">' + esc(T.with) + '</p><span class="n">' + esc(L(d.groom)) + '</span><span class="parent">' + esc(L(d.gp)) + '</span></div>';
@@ -476,7 +711,7 @@
         '<a class="save on rv" href="' + esc(V.map) + '" target="_blank" rel="noopener">' + ICON.go + '<span>' + esc(T.maps) + '</span></a></section>';
     }
 
-    var who = C.theme === 'mehndi'
+    var who = KIND === 'mehndi'
       ? '<h2 class="s-title write rv">' + esc(T.sisters) + '</h2>' + ornament() + SISTERS.map(function (s) { return '<p class="host sm rv">' + esc(L(s)) + '</p>'; }).join('')
       : '<h2 class="s-title write rv">' + esc(T.hosts) + '</h2>' + ornament() + HOSTS.map(function (h) { return '<p class="host rv">' + esc(L(h)) + '</p>'; }).join('');
     var closing = '<section class="s s-close" style="padding-bottom:110px">' + GL(74) + CORNERS[2] + ICON.heart + who +
@@ -510,6 +745,19 @@
     function count(k) { var n = 0; for (var i = 0; i < parts.length; i++) if (parts[i].k === k) n++; return n; }
     function ambient(dt) {
       function every(name, ms, fn) { timers[name] = (timers[name] || 0) + dt * 1000; if (timers[name] > ms) { timers[name] = 0; fn(); } }
+      if (C.theme === 'mela') {
+        every('p', 480, function () { if (count('p') < 26) petal(R() * w, -20, (R() - .5) * 16, 26 + R() * 24); });
+        every('f', 340, function () { if (count('f') < 18) firefly(); });
+      }
+      if (C.theme === 'royal') {
+        every('p', 700, function () { if (count('p') < 20) petal(R() * w, -20, (R() - .5) * 16, 24 + R() * 22); });
+        every('s', 320, function () { if (count('s') < 20) sparkle(R() * w, R() * h); });
+      }
+      if (C.theme === 'ivory') {
+        every('p', 760, function () { if (count('p') < 18) petal(R() * w, -20, (R() - .5) * 14, 20 + R() * 18); });
+        every('s', 420, function () { if (count('s') < 16) sparkle(R() * w, R() * h); });
+        every('b', 700, function () { if (count('b') < 12) bokeh(); });
+      }
       if (C.theme === 'mehndi') {
         every('p', 520, function () { if (count('p') < 26) petal(R() * w, -20, (R() - .5) * 16, 26 + R() * 24); });
         every('f', 300, function () { if (count('f') < 22) firefly(); });
@@ -619,6 +867,20 @@
       setTimeout(revealPage, 900);
       setTimeout(function () { op.classList.add('gone'); document.body.classList.remove('locked'); }, 3000);
       setTimeout(function () { op.remove(); }, 3900);
+      return;
+    }
+    if (C.theme === 'mela' || C.theme === 'ivory') {
+      op.classList.add('opening');
+      setTimeout(revealPage, 500);
+      setTimeout(function () { op.classList.add('gone'); document.body.classList.remove('locked'); }, 1800);
+      setTimeout(function () { op.remove(); }, 2800);
+      return;
+    }
+    if (C.theme === 'royal') {
+      op.classList.add('open');
+      setTimeout(revealPage, 800);
+      setTimeout(function () { op.classList.add('gone'); document.body.classList.remove('locked'); }, 2200);
+      setTimeout(function () { op.remove(); }, 3100);
       return;
     }
     if (C.theme === 'barat') {
