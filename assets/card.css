@@ -669,3 +669,83 @@ section.s { position: relative; padding: 64px 34px; text-align: center; }
 [dir="rtl"] .cover.royal .c-names .n { font-size: clamp(32px, 10vw, 40px); line-height: 1.6; }
 .cover.royal .script-title { font-size: 44px !important; }
 .cover.royal .verse { font-size: 22px; }
+
+/* =================== round 6: the new designs on real photos =================== */
+.op-photo { background: #000; }
+.op-photo .ph-half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; z-index: 3; transition: transform 1.7s cubic-bezier(.6, 0, .25, 1); transform-style: preserve-3d; box-shadow: 0 0 30px rgba(0, 0, 0, .5); }
+.op-photo .ph-half img { position: absolute; top: 0; height: 100%; width: 200%; object-fit: cover; }
+.op-photo .ph-half.l { left: 0; transform-origin: 0 50%; }
+.op-photo .ph-half.r { right: 0; transform-origin: 100% 50%; }
+.op-photo .ph-half.l img { left: 0; }
+.op-photo .ph-half.r img { right: 0; }
+.op-photo .ph-half.l::after, .op-photo .ph-half.r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; background: linear-gradient(#f6e2a6, #c89c4a, #f6e2a6); }
+.op-photo .ph-half.l::after { right: 0; } .op-photo .ph-half.r::after { left: 0; }
+.op-photo.open { background: transparent; transition: background 0s .3s; }
+.op-photo.open .ph-half.l { transform: rotateY(-100deg); }
+.op-photo.open .ph-half.r { transform: rotateY(100deg); }
+.photo-tap { position: absolute; left: 50%; top: 50%; z-index: 7; width: 270px; padding: 24px 18px; border: 0; border-radius: 22px; cursor: pointer; text-align: center; transform: translate(-50%, -50%); transition: opacity .5s, transform .6s;
+  background: rgba(252, 247, 236, .9); color: var(--ink); box-shadow: 0 0 0 1px var(--gold), 0 0 0 7px rgba(255, 255, 255, .35), 0 18px 40px rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); -webkit-tap-highlight-color: transparent; }
+.photo-tap span { display: block; }
+.photo-tap .st0 { font-size: 12px; letter-spacing: .4em; color: var(--accent); }
+.photo-tap .st1 { font-family: var(--font-script); font-size: 36px; line-height: 1.2; margin-top: 4px; }
+[dir="rtl"] .photo-tap .st1 { font-family: var(--font-ur); font-size: 24px; line-height: 2; }
+.photo-tap .st2 { margin-top: 6px; font-size: 15px; font-style: italic; animation: breathe 2.4s ease-in-out infinite; }
+[dir="rtl"] .photo-tap .st2 { font-style: normal; line-height: 2; }
+.op-photo.open .photo-tap { opacity: 0; transform: translate(-50%, -60%) scale(.92); }
+
+.cover .photo-bg { inset: 0; overflow: hidden; }
+.cover .photo-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+.cover.show .photo-bg img { animation: kenburns 16s ease-out forwards; }
+@keyframes kenburns { from { transform: scale(1.16); } to { transform: scale(1.0); } }
+.cover .shade { inset: 0; }
+.cover .photo-frame { overflow: hidden; z-index: 3; box-shadow: 0 0 0 3px #f3e2b4, 0 0 0 5px #b8903e, 0 16px 30px rgba(0, 0, 0, .3); }
+.cover .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.cover .arch-frame { border-radius: 200px 200px 14px 14px; }
+
+/* Mehndi Mela on photos: garlands at the top fading into cream, henna hands framed at the bottom */
+.cover.mela { background: #f8efd9; }
+.cover.mela .photo-bg { bottom: 45%; }
+.cover.mela .shade { background: linear-gradient(rgba(248, 239, 217, 0) 0%, rgba(248, 239, 217, .25) 18%, rgba(248, 239, 217, .92) 38%, #f8efd9 55%); }
+.cover.mela .mandala { top: 50%; opacity: .3; z-index: 1; }
+.cover.mela .cover-text { top: 24%; bottom: 36%; z-index: 4; }
+.cover.mela .arch-frame { left: 50%; bottom: 3%; width: 50%; height: 31%; margin-left: -25%; }
+.cover.mela .m-bed { width: 46%; bottom: -8%; z-index: 4; }
+.cover.mela .m-bed.l { left: -14%; } .cover.mela .m-bed.r { right: -14%; transform: scaleX(-1); }
+.cover.mela .m-bed.r.bloom { transform: scaleX(-1) translateY(30px); }
+.cover.mela.show .m-bed.r.bloom { animation-name: bloomFlip; }
+
+/* Barat Royal on photos: the red sandstone arch with a cream panel for the words */
+.cover.royal { background: #6e2a1c; }
+.cover.royal .shade { background: radial-gradient(ellipse at 50% 45%, rgba(40, 8, 8, 0) 40%, rgba(40, 8, 8, .5) 100%); }
+.cover.royal .panel { left: 12%; right: 12%; top: 17%; bottom: 17%; z-index: 2; border-radius: 160px 160px 12px 12px; background: rgba(252, 246, 234, .9); box-shadow: 0 0 0 2px #c89c4a, 0 0 0 8px rgba(252, 246, 234, .35), 0 20px 50px rgba(0, 0, 0, .4); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.cover.royal .panel::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(200, 156, 74, .7); border-radius: 150px 150px 6px 6px; }
+.cover.royal .cover-text { top: 21%; bottom: 21%; left: 16%; right: 16%; z-index: 4; }
+.cover.royal .rr { z-index: 3; }
+.cover.royal .rr.tl { width: 40%; left: -10%; top: 8%; transform: rotate(150deg); }
+.cover.royal .rr.tr { width: 40%; right: -10%; top: 8%; transform: rotate(-150deg) scaleX(-1); }
+.cover.royal .rr.bl { width: 44%; left: -10%; bottom: 6%; transform: scaleX(-1); }
+.cover.royal .rr.br { width: 42%; right: -10%; bottom: 6%; }
+.cover.royal .c-scroll { color: #f6e2b4; }
+
+/* Walima Ivory on photos: hanging white flowers at the top, chandelier photo framed at the bottom */
+.cover.ivory { background: #f8f2e6; }
+.cover.ivory .photo-bg { bottom: 50%; }
+.cover.ivory .shade { background: linear-gradient(rgba(248, 242, 230, 0) 0%, rgba(248, 242, 230, .3) 16%, rgba(248, 242, 230, .94) 34%, #f8f2e6 50%); }
+.cover.ivory .cover-text { top: 15%; bottom: 33%; z-index: 4; }
+.cover.ivory .arch-frame { left: 50%; bottom: 3%; width: 50%; height: 28%; margin-left: -25%; }
+.cover.ivory .rose1 { width: 40%; right: -10%; bottom: -5%; z-index: 4; }
+.cover.ivory .rose2 { width: 38%; left: -10%; bottom: -6%; transform: scaleX(-1); z-index: 4; }
+.cover.ivory .photo-bg { bottom: 64%; }
+.cover.ivory .shade { background: linear-gradient(rgba(248, 242, 230, 0) 0%, rgba(248, 242, 230, .4) 16%, #f8f2e6 34%); }
+.cover.ivory .cover-text { top: 20%; bottom: 32%; }
+.cover.ivory .verse { font-size: 20px; }
+.cover.ivory .serif-title { font-size: 34px !important; }
+.cover.ivory .c-kicker { font-size: 30px; }
+.cover.ivory .c-names .n { font-size: clamp(36px, 10.5vw, 44px); line-height: 1.05; }
+.cover.ivory .c-also { margin-top: 4px; font-size: 14px; }
+.cover.ivory .iv-details { margin-top: 6px; }
+.cover.ivory .iv-details .dv { font-size: 15px; }
+.cover.royal .cover-text { top: 22%; bottom: 20%; }
+.cover.royal .c-names .n { font-size: clamp(40px, 12vw, 48px); line-height: 1.05; }
+[dir="rtl"] .cover.ivory .c-names .n, [dir="rtl"] .cover.royal .c-names .n, [dir="rtl"] .cover.mela .c-names .n { font-size: clamp(32px, 9.5vw, 40px); line-height: 1.75; padding: .1em .15em; }
+[dir="rtl"] .cover .c-names .amp { line-height: 1.4; }

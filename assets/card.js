@@ -5,7 +5,7 @@
 
   var C = window.CARD || {};
   var UR = C.lang === 'ur';
-  var ART = '../assets/art/';
+  var ART = '../assets/art/', PHOTO = '../assets/photo/';
   function L(o) { return o == null ? '' : (typeof o === 'string' ? o : (UR ? o.ur : o.en)); }
 
   /* ---------------- people ---------------- */
@@ -510,17 +510,11 @@
   /* ---------------- openings ---------------- */
   function opening() {
     var E = C.event;
-    if (C.theme === 'mela' || C.theme === 'ivory') {
-      return '<div class="op op-strands" id="op"><div class="op-box">' + strands(C.theme === 'mela' ? 'marigold' : 'white', C.theme === 'mela' ? 26 : 26) +
-        '<button class="strand-tap" id="opener" type="button" aria-label="' + esc(T.tap) + '"><span class="st0 caps">' + esc(L(E)) + '</span><span class="st1">' + esc(T.couple) + '</span>' + ornament() + '<span class="st2">' + esc(T.tap) + '</span></button>' +
-      '</div></div>';
-    }
-    if (C.theme === 'royal') {
-      return '<div class="op op-doors op-royal" id="op"><div class="op-box">' +
-        '<div class="door l"><i></i><span class="knob"></span></div><div class="door r"><i></i><span class="knob"></span></div>' +
-        img('barat-rose-red', 'env-art', ' style="width:46%;left:-12%;top:-4%;transform:rotate(150deg);z-index:6"') + img('barat-rose-red', 'env-art', ' style="width:46%;right:-12%;top:-4%;transform:rotate(-150deg) scaleX(-1);z-index:6"') +
-        img('barat-rose-red', 'env-art', ' style="width:48%;left:-14%;bottom:-6%;transform:scaleX(-1);z-index:6"') + img('barat-rose-red', 'env-art', ' style="width:46%;right:-12%;bottom:-6%;z-index:6"') +
-        '<button class="royal-tap" id="opener" type="button" aria-label="' + esc(T.tap) + '"><span class="st0 caps">' + esc(L(E)) + '</span><span class="st1">' + esc(T.couple) + '</span><span class="st2">' + esc(T.tap) + '</span></button>' +
+    if (C.theme === 'mela' || C.theme === 'ivory' || C.theme === 'royal') {
+      var ph = PHOTO + { mela: 'mela-garlands', royal: 'royal-door', ivory: 'ivory-candles' }[C.theme] + '.jpg';
+      var half = function (side) { return '<div class="ph-half ' + side + '"><img src="' + ph + '" alt=""></div>'; };
+      return '<div class="op op-photo" id="op"><div class="op-box">' + half('l') + half('r') +
+        '<button class="photo-tap" id="opener" type="button" aria-label="' + esc(T.tap) + '"><span class="st0 caps">' + esc(L(E)) + '</span><span class="st1">' + esc(T.couple) + '</span>' + ornament() + '<span class="st2">' + esc(T.tap) + '</span></button>' +
       '</div></div>';
     }
     if (C.theme === 'mehndi') {
@@ -592,7 +586,7 @@
   }
 
   function cover5() {
-    var E = C.event, t = C.theme;
+    var t = C.theme;
     var day = UR ? C.dayUr : C.dayEn, date = UR ? C.dateUr : C.dateEn, time = L(C.coverTime);
     var names = IS_MEHNDI
       ? '<p class="c-names three"><span class="n">' + esc(UR ? 'احمد' : 'Ahmad') + '</span><span class="n">' + esc(UR ? 'ارم' : 'Iram') + '</span><span class="amp">' + esc(T.and) + '</span><span class="n">' + esc(UR ? 'عائشہ' : 'Ayesha') + '</span></p>'
@@ -600,51 +594,35 @@
     var dateRow = '<div class="date-row"><span>' + esc(day) + '</span><span class="dr-mid">' + esc(date) + '</span><span>' + esc(time) + '</span></div>';
     var verse = '<p class="verse ar" lang="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</p><p class="verse-tr">' + esc(UR ? 'اور ہم نے تمہیں جوڑوں میں پیدا کیا' : 'And We created you in pairs') + '</p>';
     var scroll = '<p class="c-scroll">' + esc(T.scroll) + '<i></i></p>';
+    var bg = function (n) { return '<div class="layer photo-bg"><img src="' + PHOTO + n + '.jpg" alt=""></div>'; };
+    var frame = function (n, cls) { return '<div class="layer photo-frame ' + cls + ' bloom d2"><img src="' + PHOTO + n + '.jpg" alt=""></div>'; };
     if (t === 'mela') {
-      return '<section class="cover mela" id="cover"><div class="layer mela-bg"></div>' + mandalaSVG() + melaTop(390) +
-        vgarland('vg l1', 430, 1) + vgarland('vg l2', 330, 2) + vgarland('vg r1', 430, 3) + vgarland('vg r2', 330, 4) +
+      return '<section class="cover mela" id="cover">' + bg('mela-garlands') + '<div class="layer shade"></div>' + mandalaSVG() +
         '<div class="cover-text">' +
           '<p class="c-kicker">' + esc(UR ? 'آپ کو دعوت دی جاتی ہے' : "You're cordially invited to the") + '</p>' +
-          '<h1 class="c-title">' + esc(UR ? 'مہندی کی رات' : 'Mehndi Night') + '</h1>' +
-          names + dateRow +
-        '</div>' +
-        img('mehndi-marigold', 'layer m-bed bloom d2') + raatBoard() + signpost() + dhol() + diyasSVG() + img('mehndi-carnation', 'layer m-car bloom d1 breeze') + scroll + '</section>';
+          '<h1 class="c-title">' + esc(UR ? 'مہندی کی رات' : 'Mehndi Night') + '</h1>' + names + dateRow +
+        '</div>' + frame('mela-henna', 'arch-frame') +
+        img('mehndi-marigold', 'layer m-bed l bloom d3') + img('mehndi-marigold', 'layer m-bed r bloom d3') + scroll + '</section>';
     }
     if (t === 'royal') {
-      return '<section class="cover royal" id="cover"><div class="layer royal-bg"></div>' + royalArch() +
-        candelabra('cand l') + candelabra('cand r') + '<svg width="0" height="0" style="position:absolute">' + chandelier().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg>' +
-        img('barat-rose-red', 'layer rr tl bloom d1') + img('barat-rose-red', 'layer rr tr bloom d1') + img('barat-rose-red', 'layer rr ml bloom d2') + img('barat-rose-red', 'layer rr mr bloom d2') +
-        img('barat-rose-red', 'layer rr bl bloom d3') + img('barat-rose-red', 'layer rr br bloom d3') +
-        '<div class="layer couple-wrap bloom d2">' + coupleFront() + '</div>' +
+      return '<section class="cover royal" id="cover">' + bg('royal-arch') + '<div class="layer shade"></div>' +
+        '<div class="layer panel"></div>' +
+        img('barat-rose-red', 'layer rr tl bloom d1') + img('barat-rose-red', 'layer rr tr bloom d1') + img('barat-rose-red', 'layer rr bl bloom d3') + img('barat-rose-red', 'layer rr br bloom d3') +
         '<div class="cover-text">' + verse +
-          '<h1 class="c-title script-title">' + esc(UR ? 'بارات' : 'Barat Ceremony') + '</h1>' +
-          names + dateRow +
+          '<h1 class="c-title script-title">' + esc(UR ? 'بارات' : 'Barat Ceremony') + '</h1>' + names + dateRow +
         '</div>' + scroll + '</section>';
     }
-    // ivory Walima
-    var drape = '<svg class="layer ivory-top" viewBox="0 0 390 260" preserveAspectRatio="none" aria-hidden="true">';
-    var R = rng(91);
-    for (var k = 0; k < 44; k++) {
-      var x = (k + .5) * 390 / 44, len = 60 + Math.abs(Math.sin(k * .7)) * 120 + R() * 60;
-      drape += '<g class="sway" style="transform-origin:' + f(x) + 'px 0px;animation-delay:-' + f(R() * 4) + 's"><path d="M' + f(x) + ' 0 V' + f(len) + '" stroke="#c8b98a" stroke-width=".5" vector-effect="non-scaling-stroke"/>';
-      for (var y = 4 + R() * 6, j = 0; y < len; y += 7 + R() * 3, j++) drape += '<circle cx="' + f(x + (j % 2 ? 1.6 : -1.6)) + '" cy="' + f(y) + '" r="' + f(2.6 + R() * 1.6 * (y / len + .4)) + '" fill="' + (j % 7 === 3 ? '#a9c39a' : '#fffdf6') + '" stroke="#eadfc8" stroke-width=".4"/>';
-      drape += '</g>';
-    }
-    drape += '</svg>';
     var ico = function (svg, label, val) { return '<li><span class="di">' + svg + '</span><span><span class="dk caps">' + esc(label) + '</span><span class="dv">' + esc(val) + '</span></span></li>'; };
     var V = C.venue;
-    return '<section class="cover ivory" id="cover"><div class="layer ivory-bg"></div>' +
-      '<div class="layer ch l">' + chandelier() + '</div><div class="layer ch r">' + chandelier() + '</div>' + drape +
-      img('ivory-lily', 'layer iv lily bloom d2 breeze') + img('ivory-merian', 'layer iv merian bloom d3 breeze2') +
-      img('ivory-rose', 'layer iv rose1 bloom d1') + img('ivory-rose', 'layer iv rose2 bloom d2') +
-      '<div class="layer couple-wrap bloom d2">' + coupleBack() + '</div>' + glassCandle('gc a') + glassCandle('gc b') + glassCandle('gc c') +
+    return '<section class="cover ivory" id="cover">' + bg('ivory-chandelier') + '<div class="layer shade"></div>' +
       '<div class="cover-text">' + verse +
         '<h1 class="c-title serif-title">' + esc(UR ? 'دعوتِ ولیمہ' : 'WALIMA') + '</h1>' +
         (UR ? '' : '<p class="c-kicker">Ceremony</p>') + names +
         '<p class="c-also">' + esc(UR ? 'ہمراہ ارم اور عائشہ کی شادی' : 'with the weddings of Iram & Ayesha') + '</p>' +
-        '<ul class="iv-details">' + ico(ICON.cal, T.date || (UR ? 'تاریخ' : 'Date'), day + (UR ? '، ' : ', ') + date) + ico(ICON.clock.replace('class="s-icon" ', ''), UR ? 'وقت' : 'Time', time) +
+        '<ul class="iv-details">' + ico(ICON.cal, UR ? 'تاریخ' : 'Date', day + (UR ? '، ' : ', ') + date) + ico(ICON.clock.replace('class="s-icon" ', ''), UR ? 'وقت' : 'Time', time) +
           (V ? ico(ICON.pin.replace('class="s-icon" ', ''), UR ? 'مقام' : 'Venue', L(V)) : '') + '</ul>' +
-      '</div>' + scroll + '</section>';
+      '</div>' + frame('ivory-flowers', 'arch-frame') +
+      img('ivory-rose', 'layer iv rose1 bloom d1') + img('ivory-rose', 'layer iv rose2 bloom d2') + scroll + '</section>';
   }
 
   /* ---------------- sections ---------------- */
@@ -869,18 +847,11 @@
       setTimeout(function () { op.remove(); }, 3900);
       return;
     }
-    if (C.theme === 'mela' || C.theme === 'ivory') {
-      op.classList.add('opening');
-      setTimeout(revealPage, 500);
-      setTimeout(function () { op.classList.add('gone'); document.body.classList.remove('locked'); }, 1800);
-      setTimeout(function () { op.remove(); }, 2800);
-      return;
-    }
-    if (C.theme === 'royal') {
+    if (C.theme === 'mela' || C.theme === 'ivory' || C.theme === 'royal') {
       op.classList.add('open');
-      setTimeout(revealPage, 800);
-      setTimeout(function () { op.classList.add('gone'); document.body.classList.remove('locked'); }, 2200);
-      setTimeout(function () { op.remove(); }, 3100);
+      setTimeout(revealPage, 700);
+      setTimeout(function () { op.classList.add('gone'); document.body.classList.remove('locked'); }, 2100);
+      setTimeout(function () { op.remove(); }, 3000);
       return;
     }
     if (C.theme === 'barat') {
