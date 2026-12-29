@@ -364,3 +364,149 @@ section.s { position: relative; padding: 64px 34px; text-align: center; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* =================== round 4: Barat stage, pink Walima garden, more movement on the covers =================== */
+[data-theme="barat"] {
+  --backdrop: #2a0508;
+  --paper: #fbf5ec; --paper2: #f4e6d6; --paper3: #ead6c0;
+  --ink: #4a0f16; --ink-soft: #7d4a4f; --accent: #8e1424; --gold: #b08a3e; --gold-soft: #d9bd7c;
+  --line: rgba(176, 138, 62, .45);
+  --petal1: #b81f38; --petal2: #d4374f; --petal3: #8e1427;
+  --foil1: #7a0f1a; --foil2: #c8323f; --foil3: #d4a640;
+  --seal: #8e1424; --seal-hi: #d0566a; --seal-dark: #4e0814;
+  --btn: #8e1424; --btn-ink: #fbefd2;
+  --name: #fff1c8; --shine: #ffd36a;
+}
+[data-theme="walima"] {
+  --backdrop: #3d2229;
+  --paper: #fdf6f4; --paper2: #f8e7e6; --paper3: #f1d6d6;
+  --ink: #5e3440; --ink-soft: #96707a; --accent: #b05c70; --gold: #b8925a; --gold-soft: #dcc59a;
+  --line: rgba(176, 92, 112, .35);
+  --petal1: #f2b6c0; --petal2: #f9d6dc; --petal3: #e597a6;
+  --foil1: #e6a9b4; --foil2: #fbe4e8; --foil3: #c9a45c;
+  --seal: #c9a45c; --seal-hi: #f6e3a6; --seal-dark: #8a6a2c;
+  --env1: #fdf6f1; --env2: #f8ebe4; --env3: #f1ddd4; --env-in: #f3d9cf;
+  --btn: #b05c70; --btn-ink: #fff6f3;
+  --name: #5e3440; --shine: #e8b14a;
+}
+[data-theme="mehndi"] { --name: #3b4529; --shine: #e2a72e; }
+[data-theme="walima"] .stage { background-image: var(--tex-img); background-size: 200px; }
+
+/* light sweeping across the names on every cover */
+.c-names .n {
+  background: linear-gradient(100deg, var(--name) 0%, var(--name) 40%, var(--shine) 48%, #fff8dc 50%, var(--shine) 52%, var(--name) 60%, var(--name) 100%);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cover.show .c-names .n { animation: rise 1.2s cubic-bezier(.2, .7, .2, 1) forwards, shimmer 6s ease-in-out 3s infinite; }
+@keyframes shimmer { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
+.cover.show .c-kicker { animation: rise 1.2s cubic-bezier(.2, .7, .2, 1) forwards, glowtext 4s ease-in-out 3s infinite; }
+@keyframes glowtext { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 14px rgba(255, 214, 120, .65); } }
+
+/* Barat: the stage */
+.op-stage { background: transparent; }
+.slit { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; transform: translateX(-50%); z-index: 2; opacity: 0;
+  background: linear-gradient(transparent, rgba(255, 246, 216, .95) 18%, #fff 50%, rgba(255, 246, 216, .95) 82%, transparent);
+  box-shadow: 0 0 60px 34px rgba(255, 214, 140, .55); transition: width .7s ease, opacity .5s ease; }
+.op.opening .slit { width: 40px; opacity: 1; }
+.op.part .slit { width: 200px; opacity: 0; transition: width 1.2s ease, opacity 1.2s ease; }
+.stage-tap { position: absolute; left: 50%; top: 50%; z-index: 3; width: 280px; padding: 0; border: 0; background: none; color: #f6dfa0; text-align: center; cursor: pointer; transform: translate(-50%, -50%); transition: opacity .5s; -webkit-tap-highlight-color: transparent; }
+.stage-tap span { display: block; }
+.stage-tap .st0 { font-size: 13px; letter-spacing: .4em; }
+.stage-tap .st1 { font-family: var(--font-script); font-size: 46px; line-height: 1.2; color: #ffe7a6; text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+[dir="rtl"] .stage-tap .st1 { font-family: var(--font-ur); font-size: 30px; line-height: 2; }
+.stage-tap .st2 { margin-top: 8px; font-size: 16px; font-style: italic; animation: breathe 2.4s ease-in-out infinite; }
+[dir="rtl"] .stage-tap .st2 { font-style: normal; line-height: 2; }
+.op.opening .stage-tap { opacity: 0; }
+
+.cover.barat { background: #4a0810; }
+.cover.barat .stage-bg { inset: 0; background: radial-gradient(ellipse at 50% 34%, rgba(232, 92, 96, .55), transparent 55%), repeating-linear-gradient(90deg, rgba(0, 0, 0, .14) 0 2px, transparent 2px 24px), radial-gradient(ellipse at 50% 40%, #b01c2c 0%, #7a0f1a 45%, #3e050c 100%); }
+.cover.barat .stage-frame { left: 4%; top: 8%; width: 92%; height: 90%; z-index: 1; }
+.cover.barat .chand-wrap { left: 50%; top: 0; width: 58%; z-index: 2; transform: translate(-50%, -115%); transition: transform 2.6s cubic-bezier(.25, .9, .3, 1) .2s; }
+.cover.barat.show .chand-wrap { transform: translate(-50%, 0); }
+.chand-swing { animation: chswing 6s ease-in-out infinite; transform-origin: 50% 0; }
+.chand-swing svg { display: block; width: 100%; height: auto; }
+@keyframes chswing { 0%, 100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
+.cover.barat .cand { width: 16%; bottom: 22%; z-index: 2; }
+.cover.barat .cand.l { left: 8%; }
+.cover.barat .cand.r { right: 8%; }
+.cover.barat .rosebed { z-index: 3; }
+.cover.barat .rosebed.l { width: 48%; left: -14%; bottom: -8%; transform: scaleX(-1); }
+.cover.barat .rosebed.r { width: 44%; right: -12%; bottom: -7%; }
+.cover.barat .rosebed.c { width: 30%; left: 35%; bottom: -14%; }
+.cover.barat .rosebed.l.bloom { transform: scaleX(-1) translateY(30px); }
+.cover.barat.show .rosebed.l.bloom { animation-name: bloomFlip; }
+.cover.barat .cover-text { top: 30%; bottom: 24%; color: #f6dfa0; }
+.cover.barat .c-bism, .cover.barat .c-title, .cover.barat .c-date { color: #f3d58a; }
+.cover.barat .c-kicker { color: #ffd98a; }
+.cover.barat .c-names .amp, .cover.barat .c-time { color: #ffe2a0; }
+.cover.barat .c-scroll { color: #f3d58a; bottom: 3%; }
+.drape { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 6; pointer-events: none; transition: clip-path 2.4s cubic-bezier(.6, 0, .2, 1), filter 2.4s; filter: drop-shadow(0 0 12px rgba(0, 0, 0, .5)); }
+.drape i { position: absolute; inset: 0; display: block; transition: background-size 2.4s cubic-bezier(.6, 0, .2, 1);
+  background: linear-gradient(transparent 86%, rgba(0, 0, 0, .35)), repeating-linear-gradient(90deg, #5c0912 0, #8f1422 6%, #c2283a 10%, #9a1626 14%, #5c0912 20%) 0 0 / 100% 100%; }
+.drape i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: repeating-linear-gradient(90deg, #d4a640 0 3px, transparent 3px 6px), linear-gradient(#d4a640 0 4px, transparent 4px); }
+.drape.l { left: 0; clip-path: polygon(0 0, 100% 0, 100% 62%, 100% 100%, 0 100%); }
+.drape.r { right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 62%); }
+.cover.barat:not(.closed) .drape.l { clip-path: polygon(0 0, 30% 0, 8% 60%, 20% 100%, 0 100%); }
+.cover.barat:not(.closed) .drape.r { clip-path: polygon(70% 0, 100% 0, 100% 100%, 80% 100%, 92% 60%); }
+.cover.barat:not(.closed) .drape i { background-size: 100% 100%, 34% 100%; }
+.drape .tie { position: absolute; top: 59%; width: 34px; height: 12px; border-radius: 8px; background: linear-gradient(#ffe7a6, #b8862b); box-shadow: 0 2px 4px rgba(0, 0, 0, .4); opacity: 0; transition: opacity .6s ease 1.8s; }
+.drape.l .tie { left: 2%; }
+.drape.r .tie { right: 2%; }
+.cover.barat:not(.closed) .tie { opacity: 1; }
+.cover.barat .valance { left: 0; top: 0; width: 100%; height: 92px; z-index: 7; }
+.cover.barat.closed .cover-text, .cover.barat.closed .c-scroll { visibility: hidden; }
+.garland-band { display: block; width: calc(100% + 68px); height: 52px; margin: -64px -34px 26px; }
+[data-theme="barat"] .s-cd, [data-theme="barat"] .s-venue { background: radial-gradient(ellipse at 50% 0, #a3182a, #6e0c18); color: #f6dfa0; }
+[data-theme="barat"] .s-cd .s-title, [data-theme="barat"] .s-venue .s-title { color: #ffe2a0; }
+[data-theme="barat"] .s-cd .u { background: rgba(255, 255, 255, .06); border-color: rgba(246, 223, 160, .4); }
+[data-theme="barat"] .s-cd .num { color: #ffe2a0; }
+[data-theme="barat"] .s-cd .lbl, [data-theme="barat"] .s-venue .p, [data-theme="barat"] .s-venue .venue-name, [data-theme="barat"] .s-venue .s-icon { color: #f6dfa0; }
+[data-theme="barat"] .s-venue .save { background: #f3d58a; color: #6e0c18; }
+
+/* Walima: glowing gold envelope */
+.lace { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; transition: opacity .8s ease; }
+.lace-lit { opacity: 0; filter: drop-shadow(0 0 3px #ffd05a) drop-shadow(0 0 12px #ffb43a); transition: opacity 1.1s ease; }
+.seam-lit { opacity: 0; filter: drop-shadow(0 0 10px #ffcf5a) drop-shadow(0 0 24px #ffb43a); transition: opacity 1s ease .4s; }
+.op.lit .lace-lit { opacity: 1; }
+.op.lit .seam-lit { opacity: .95; }
+.op.flap-open .lace { opacity: 0; }
+.op-glow.flap-open .env-in { background: radial-gradient(circle at 50% 38%, #fffdf2, #ffe9a8 30%, #f0bf62 62%, #c48a36); transition: background 1s; }
+.flash { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, #fffef6, rgba(255, 244, 214, .95) 40%, rgba(255, 226, 160, 0) 80%); transition: opacity .6s ease; }
+.op.part .flash { opacity: 1; }
+.op.gone .flash { opacity: 0; }
+
+/* Walima: pink garden with a fountain */
+.cover.walima { background: linear-gradient(#fbe8ea 0%, #f7dade 38%, #f4e2dc 70%, #eee0d4 100%); }
+.cover.walima .sky { inset: 0; background: radial-gradient(circle at 20% 16%, rgba(255, 255, 255, .7), transparent 30%), radial-gradient(circle at 82% 26%, rgba(255, 228, 236, .8), transparent 34%); }
+.cover.walima .sun { left: 50%; top: 34%; width: 130%; height: 60%; transform: translate(-50%, -50%); background: radial-gradient(ellipse, rgba(255, 250, 240, .9), transparent 62%); }
+.cover.walima .hedge { left: 0; bottom: 14%; width: 100%; height: 12%; opacity: .85; }
+.cover.walima .cyp.l1 { left: 3%; bottom: 17%; width: 13%; }
+.cover.walima .cyp.l2 { left: 15%; bottom: 18%; width: 9%; }
+.cover.walima .cyp.r1 { right: 3%; bottom: 17%; width: 13%; }
+.cover.walima .cyp.r2 { right: 15%; bottom: 18%; width: 9%; }
+.cover.walima .fountain { left: 50%; bottom: 5%; width: 66%; transform: translateX(-50%); z-index: 2; }
+.flow { animation: flow .9s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -15; } }
+.ripple { animation: ripple 3.3s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ripple { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+.cover.walima .wrose { z-index: 3; }
+.cover.walima .wrose.l { width: 48%; left: -14%; bottom: -6%; transform: scaleX(-1); }
+.cover.walima .wrose.l.bloom { transform: scaleX(-1) translateY(30px); }
+.cover.walima.show .wrose.l.bloom { animation-name: bloomFlip; }
+.cover.walima .wrose.r { width: 40%; right: -10%; bottom: -4%; }
+.cover.walima .wtop.l { width: 30%; left: -8%; top: -3%; transform: rotate(160deg); opacity: .85; }
+.cover.walima .wtop.r { width: 20%; right: -4%; top: -2%; transform: rotate(200deg); opacity: .85; }
+.cover.walima .birds { width: 18%; z-index: 1; }
+.cover.walima .birds.b1 { top: 13%; animation: across 16s linear infinite 1s; left: -25%; }
+.cover.walima .birds.b2 { top: 22%; animation: across 21s linear infinite 8s; left: -25%; }
+@keyframes across { from { left: -25%; } to { left: 125%; } }
+.wingbeat { animation: wingbeat .45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes wingbeat { to { transform: scaleY(-.5); } }
+.bfly { width: 46px; z-index: 6; left: 0; top: 0; }
+.bfly .wing-l, .bfly .wing-r { transform-box: view-box; transform-origin: 30px 25px; animation: wing .3s ease-in-out infinite alternate; }
+.bfly.flying .wing-l, .bfly.flying .wing-r { animation-duration: .18s; }
+@keyframes wing { to { transform: scaleX(.3); } }
+.cover.walima .cover-text { top: 11%; bottom: 42%; }
+.cover.walima .c-names .n { font-size: clamp(52px, 16vw, 68px); }
+[data-theme="walima"] .s-cd { background: radial-gradient(ellipse at 50% 0, #f6d3da, #f0c2cc); }
+[data-theme="walima"] .flap > i { background-image: var(--emboss), linear-gradient(var(--c1), var(--c2)); background-size: 140px 140px, auto; background-blend-mode: normal; }

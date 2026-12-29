@@ -192,6 +192,148 @@
       '<path d="M4 66 V14 Q4 4 14 4 H66"/><path d="M10 60 V20 Q10 10 20 10 H60" opacity=".6"/><path d="M14 30 C14 20 20 14 30 14 C24 18 20 24 22 30 C24 36 32 34 30 28"/><circle cx="14" cy="14" r="2.5" style="fill:var(--ink)"/></g></g></svg>';
   }
 
+  /* ---------------- drawings for the Barat stage ---------------- */
+  function chandelier() {
+    var s = '<svg class="layer chandelier" viewBox="0 0 220 250" aria-hidden="true"><defs>' +
+      '<linearGradient id="chG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d4a640"/><stop offset="1" stop-color="#8f6a1c"/></linearGradient>' +
+      '<radialGradient id="chF" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff8a1c"/></radialGradient>' +
+      '<radialGradient id="chH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="110" cy="150" r="108" fill="url(#chH)" class="pulse"/>' +
+      '<path d="M110 0 V62" stroke="url(#chG)" stroke-width="2"/>';
+    for (var y = 6; y < 60; y += 9) s += '<ellipse cx="110" cy="' + y + '" rx="2.6" ry="4" fill="none" stroke="url(#chG)" stroke-width="1.2"/>';
+    s += '<path d="M98 62 Q110 52 122 62 L118 74 H102Z" fill="url(#chG)"/>';
+    // arms on an ellipse: the back ones first, fainter
+    function tier(cy, rx, ry, n, armTop, cls) {
+      var out = '', pts = [];
+      for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2 + .3; pts.push([110 + rx * Math.cos(a), cy + ry * Math.sin(a), Math.sin(a)]); }
+      pts.sort(function (p, q) { return p[2] - q[2]; });
+      pts.forEach(function (p, i) {
+        var back = p[2] < 0, op = back ? .55 : 1;
+        out += '<g opacity="' + op + '"><path d="M110 ' + armTop + ' C' + f(110 + (p[0] - 110) * .2) + ' ' + f(p[1] + 26) + ' ' + f(p[0]) + ' ' + f(p[1] + 20) + ' ' + f(p[0]) + ' ' + f(p[1]) + '" fill="none" stroke="url(#chG)" stroke-width="2.4"/>' +
+          '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="7" ry="2.4" fill="url(#chG)"/><rect x="' + f(p[0] - 2.4) + '" y="' + f(p[1] - 14) + '" width="4.8" height="14" rx="1" fill="#fffaf0"/>' +
+          '<path class="flicker" style="animation-delay:-' + f(i * .37) + 's" d="M' + f(p[0]) + ' ' + f(p[1] - 25) + ' C' + f(p[0] + 4) + ' ' + f(p[1] - 19) + ' ' + f(p[0] + 4) + ' ' + f(p[1] - 15) + ' ' + f(p[0]) + ' ' + f(p[1] - 13.5) + ' C' + f(p[0] - 4) + ' ' + f(p[1] - 15) + ' ' + f(p[0] - 4) + ' ' + f(p[1] - 19) + ' ' + f(p[0]) + ' ' + f(p[1] - 25) + 'Z" fill="url(#chF)"/>';
+        for (var k = 0; k < 3; k++) out += '<path class="twinkle" style="animation-delay:-' + f((i + k) * .4) + 's" d="M' + f(p[0]) + ' ' + f(p[1] + 6 + k * 8) + ' l2.6 3.6 -2.6 3.6 -2.6 -3.6Z" fill="#fffdf2" opacity=".9"/>';
+        out += '</g>';
+      });
+      return out;
+    }
+    s += tier(122, 80, 16, 8, 96, '') + '<path d="M104 74 Q96 100 104 128 Q110 140 116 128 Q124 100 116 74Z" fill="url(#chG)"/>' + tier(92, 46, 9, 6, 82, '');
+    for (var i = 0; i < 9; i++) { var x = 60 + i * 12.5, len = 10 + Math.sin(i / 8 * Math.PI) * 26; s += '<path d="M' + x + ' 138 Q' + (x + 2) + ' ' + (138 + len / 2) + ' 110 ' + (150 + len / 3) + '" fill="none" stroke="#fff4d4" stroke-width=".8" stroke-dasharray="1.5 3" opacity=".8"/>'; }
+    s += '<path d="M110 136 V170" stroke="url(#chG)" stroke-width="1.6"/><path d="M110 170 l5 8 -5 10 -5 -10Z" fill="#fffdf2" class="twinkle"/>';
+    return s + '</svg>';
+  }
+  function candelabra(cls) {
+    var s = '<svg class="layer ' + cls + '" viewBox="0 0 80 170" aria-hidden="true"><defs><radialGradient id="cbH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient></defs>';
+    [[16, 52], [40, 36], [64, 52]].forEach(function (c, i) {
+      s += '<circle cx="' + c[0] + '" cy="' + (c[1] - 16) + '" r="16" fill="url(#cbH)" class="pulse" style="animation-delay:-' + i * .5 + 's"/>' +
+        '<rect x="' + (c[0] - 3) + '" y="' + (c[1] - 14) + '" width="6" height="16" rx="1" fill="#fffaf0"/>' +
+        '<path class="flicker" style="animation-delay:-' + i * .3 + 's" d="M' + c[0] + ' ' + (c[1] - 27) + ' C' + (c[0] + 4) + ' ' + (c[1] - 21) + ' ' + (c[0] + 4) + ' ' + (c[1] - 17) + ' ' + c[0] + ' ' + (c[1] - 15) + ' C' + (c[0] - 4) + ' ' + (c[1] - 17) + ' ' + (c[0] - 4) + ' ' + (c[1] - 21) + ' ' + c[0] + ' ' + (c[1] - 27) + 'Z" fill="url(#chF)"/>' +
+        '<ellipse cx="' + c[0] + '" cy="' + (c[1] + 2) + '" rx="7" ry="2.2" fill="url(#chG)"/>';
+    });
+    s += '<path d="M16 54 Q16 78 40 80 Q64 78 64 54 M40 38 V150 M28 150 H52 L56 162 H24Z" fill="none" stroke="url(#chG)" stroke-width="3"/><circle cx="40" cy="96" r="5" fill="url(#chG)"/><circle cx="40" cy="122" r="4" fill="url(#chG)"/>';
+    return s + '</svg>';
+  }
+  function valance() {
+    var s = '<svg class="layer valance" viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true"><defs>' +
+      '<linearGradient id="vlR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e0a14"/><stop offset=".6" stop-color="#9c1626"/><stop offset="1" stop-color="#6e0c18"/></linearGradient></defs>' +
+      '<rect width="390" height="30" fill="#5e0a14"/>';
+    for (var i = 0; i < 5; i++) {
+      var x = i * 78;
+      s += '<path d="M' + x + ' 20 Q' + (x + 39) + ' 92 ' + (x + 78) + ' 20 V0 H' + x + 'Z" fill="url(#vlR)"/>' +
+        '<path d="M' + x + ' 20 Q' + (x + 39) + ' 92 ' + (x + 78) + ' 20" fill="none" stroke="#d4a640" stroke-width="2.4"/>' +
+        '<path d="M' + (x + 6) + ' 26 Q' + (x + 39) + ' 84 ' + (x + 72) + ' 26" fill="none" stroke="#d4a640" stroke-width="5" stroke-dasharray="1.2 2.6" opacity=".8"/>' +
+        '<path d="M' + x + ' 18 V44 M' + (x - 4) + ' 44 Q' + x + ' 56 ' + (x + 4) + ' 44Z" stroke="#d4a640" stroke-width="2" fill="#d4a640"/>';
+    }
+    return s + '</svg>';
+  }
+  function stageFrame() {
+    var d = 'M18 900 V230 C18 150 70 112 120 94 C150 84 172 62 180 34 C188 62 210 84 240 94 C290 112 342 150 342 230 V900';
+    return '<svg class="layer stage-frame" viewBox="0 0 360 900" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#d4a640">' +
+      '<path d="' + d + '" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + d.replace(/18 /g, '26 ').replace(/342/g, '334') + '" stroke-width="1" stroke-dasharray="2 4" vector-effect="non-scaling-stroke" opacity=".8"/></svg>';
+  }
+  // red rose garland across a section edge
+  function garland(seed) {
+    var R = rng(seed || 41), s = '<svg class="garland-band" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><defs>' +
+      '<radialGradient id="grR' + seed + '" cx=".5" cy=".95" r="1.05"><stop offset="0" stop-color="#5a0812"/><stop offset=".55" stop-color="#a3182a"/><stop offset="1" stop-color="#e0606c"/></radialGradient>' +
+      '<linearGradient id="grL' + seed + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fae6a"/><stop offset="1" stop-color="#3d6232"/></linearGradient></defs>';
+    function petal(l, w) { return 'M0 0 C' + f(w) + ' ' + f(-l * .25) + ' ' + f(w * .95) + ' ' + f(-l * .85) + ' 0 ' + f(-l) + ' C' + f(-w * .95) + ' ' + f(-l * .85) + ' ' + f(-w) + ' ' + f(-l * .25) + ' 0 0Z'; }
+    for (var x = 4; x < 390; x += 13 + R() * 10) {
+      var y = 30 + Math.sin(x / 40) * 8 + (R() - .5) * 8;
+      s += '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(R() * 360) + ')"><path d="M0 0 C6 -6 16 -6 22 0 C16 6 6 6 0 0Z" fill="url(#grL' + seed + ')"/></g>';
+    }
+    for (x = 8; x < 390; x += 22 + R() * 14) {
+      var yy = 30 + Math.sin(x / 40) * 8 + (R() - .5) * 6, r = 8 + R() * 6, g = '<g transform="translate(' + f(x) + ' ' + f(yy) + ') rotate(' + f(R() * 360) + ')">';
+      for (var i = 0; i < 6; i++) g += '<path d="' + petal(r, r * .78) + '" transform="rotate(' + i * 60 + ')" fill="url(#grR' + seed + ')"/>';
+      for (i = 0; i < 4; i++) g += '<path d="' + petal(r * .5, r * .45) + '" transform="rotate(' + (i * 90 + 20) + ')" fill="url(#grR' + seed + ')"/>';
+      s += g + '<circle r="' + f(r * .18) + '" fill="#4a0610"/></g>';
+      if (R() < .5) s += '<circle cx="' + f(x + 11) + '" cy="' + f(yy - 9) + '" r="2" fill="#f2d18a"/>';
+    }
+    return s + '</svg>';
+  }
+
+  /* ---------------- drawings for the Walima garden ---------------- */
+  function fountain() {
+    var s = '<svg class="layer fountain" viewBox="0 0 260 230" aria-hidden="true"><defs>' +
+      '<linearGradient id="ftS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#e4d8cc"/></linearGradient>' +
+      '<linearGradient id="ftW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f6fb"/><stop offset="1" stop-color="#a9d4e4"/></linearGradient></defs>' +
+      // lower basin
+      '<ellipse cx="130" cy="196" rx="124" ry="24" fill="#d8ccc0"/><path d="M6 192 V206 Q130 236 254 206 V192" fill="url(#ftS)"/>' +
+      '<ellipse cx="130" cy="192" rx="122" ry="22" fill="url(#ftS)"/><ellipse cx="130" cy="193" rx="112" ry="17" fill="url(#ftW)"/>';
+    for (var i = 0; i < 3; i++) s += '<ellipse class="ripple" style="animation-delay:-' + i * 1.1 + 's" cx="130" cy="194" rx="30" ry="6" fill="none" stroke="#fff" stroke-width="1.2"/>';
+    // pedestal and upper bowl
+    s += '<path d="M118 192 Q114 160 122 128 H138 Q146 160 142 192Z" fill="url(#ftS)"/><path d="M118 186 H142" stroke="#d8ccc0"/>' +
+      '<ellipse cx="130" cy="126" rx="56" ry="11" fill="#d8ccc0"/><path d="M74 122 Q80 140 130 142 Q180 140 186 122" fill="url(#ftS)"/>' +
+      '<ellipse cx="130" cy="121" rx="55" ry="9" fill="url(#ftS)"/><ellipse cx="130" cy="122" rx="48" ry="6.5" fill="url(#ftW)"/>' +
+      '<path d="M124 121 Q122 96 128 80 H132 Q138 96 136 121Z" fill="url(#ftS)"/><ellipse cx="130" cy="78" rx="12" ry="3.4" fill="url(#ftS)"/>' +
+      '<path d="M130 76 Q126 66 130 58 Q134 66 130 76Z" fill="url(#ftS)"/>';
+    // water: the jet, and streams falling from the bowl
+    var jets = ['M130 58 Q130 26 130 18', 'M130 22 Q112 26 104 60 Q100 84 98 118', 'M130 22 Q148 26 156 60 Q160 84 162 118',
+      'M78 124 Q66 150 60 190', 'M182 124 Q194 150 200 190', 'M100 128 Q92 160 90 192', 'M160 128 Q168 160 170 192'];
+    jets.forEach(function (d, k) { s += '<path class="flow" style="animation-delay:-' + f(k * .23) + 's" d="' + d + '" fill="none" stroke="#e9f7fc" stroke-width="' + (k ? 2.2 : 3) + '" stroke-linecap="round" stroke-dasharray="6 9" opacity=".9"/>'; });
+    for (i = 0; i < 10; i++) { var x = 70 + i * 13; s += '<circle class="twinkle" style="animation-delay:-' + f(i * .3) + 's" cx="' + x + '" cy="' + (186 + (i % 3) * 4) + '" r="1.4" fill="#fff"/>'; }
+    return s + '</svg>';
+  }
+  function cypress(cls, h) {
+    return '<svg class="layer ' + cls + '" viewBox="0 0 40 ' + h + '" aria-hidden="true"><path d="M20 0 C34 ' + h * .3 + ' 36 ' + h * .75 + ' 28 ' + (h - 8) + ' H12 C4 ' + h * .75 + ' 6 ' + h * .3 + ' 20 0Z" fill="#5f7d52"/>' +
+      '<path d="M20 4 C30 ' + h * .32 + ' 31 ' + h * .7 + ' 25 ' + (h - 10) + '" fill="none" stroke="#86a274" stroke-width="2" opacity=".6"/><rect x="17" y="' + (h - 10) + '" width="6" height="10" fill="#7a6248"/></svg>';
+  }
+  function butterflySVG(id, c1, c2) {
+    return '<svg class="layer bfly" id="' + id + '" viewBox="0 0 60 50" aria-hidden="true" style="opacity:0"><defs><radialGradient id="' + id + 'g" cx=".3" cy=".4" r=".8"><stop offset="0" stop-color="' + c2 + '"/><stop offset="1" stop-color="' + c1 + '"/></radialGradient></defs>' +
+      '<g class="wing-l"><path d="M30 25 C18 2 2 4 4 18 C6 28 18 28 30 25Z M30 26 C20 32 10 44 18 46 C24 48 28 36 30 26Z" fill="url(#' + id + 'g)" stroke="#8a4a5c" stroke-width=".7"/></g>' +
+      '<g class="wing-r"><path d="M30 25 C42 2 58 4 56 18 C54 28 42 28 30 25Z M30 26 C40 32 50 44 42 46 C36 48 32 36 30 26Z" fill="url(#' + id + 'g)" stroke="#8a4a5c" stroke-width=".7"/></g>' +
+      '<ellipse cx="30" cy="27" rx="1.6" ry="9" fill="#5e3440"/><path d="M30 18 Q27 10 24 8 M30 18 Q33 10 36 8" fill="none" stroke="#5e3440" stroke-width=".7"/></svg>';
+  }
+  function birds() {
+    var s = '';
+    [[0, 0, 1], [26, 10, .8], [12, -14, .7]].forEach(function (b, i) {
+      s += '<g transform="translate(' + b[0] + ' ' + b[1] + ') scale(' + b[2] + ')"><path class="wingbeat" style="animation-delay:-' + i * .2 + 's" d="M0 0 Q8 -8 16 0 Q24 -8 32 0" fill="none" stroke="#8a5a66" stroke-width="2" stroke-linecap="round"/></g>';
+    });
+    return '<svg class="layer birds" viewBox="-4 -24 70 40" aria-hidden="true">' + s + '</svg>';
+  }
+  // glowing gold lace on the Walima envelope
+  function filigree(x, y, rot, scale) {
+    var leaves = '';
+    for (var i = 0; i < 7; i++) {
+      var t = i / 7, px = 0, py = -t * 110;
+      leaves += '<path d="M' + px + ' ' + py + ' C' + (14 - t * 6) + ' ' + (py - 6) + ' ' + (20 - t * 8) + ' ' + (py - 18) + ' ' + (10 - t * 4) + ' ' + (py - 22) + '"/>' +
+        '<path d="M' + px + ' ' + py + ' C' + (-14 + t * 6) + ' ' + (py - 6) + ' ' + (-20 + t * 8) + ' ' + (py - 18) + ' ' + (-10 + t * 4) + ' ' + (py - 22) + '"/>' +
+        '<circle cx="' + (12 - t * 5) + '" cy="' + (py - 12) + '" r="1.6"/><circle cx="' + (-12 + t * 5) + '" cy="' + (py - 12) + '" r="1.6"/>';
+    }
+    var g = '<path d="M0 0 C-4 -40 4 -80 0 -118"/>' + leaves + '<path d="M0 -118 C10 -128 6 -140 -2 -138 C-8 -136 -6 -128 0 -126"/>' +
+      '<path d="M0 0 C20 6 34 0 40 -10 M0 0 C-20 6 -34 0 -40 -10"/>';
+    return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + scale + ')">' + g + '</g>';
+  }
+  function envelopeLace() {
+    var parts = filigree(195, 210, 180, .9) + filigree(195, 640, 0, 1) + filigree(70, 420, 90, .8) + filigree(320, 420, -90, .8) +
+      filigree(70, 760, 20, .55) + filigree(320, 760, -20, .55) + filigree(60, 90, 160, .5) + filigree(330, 90, -160, .5);
+    return '<svg class="lace" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">' +
+      '<g class="lace-emboss" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.4">' + parts + '</g>' +
+      '<g class="lace-emboss" fill="none" stroke="rgba(150,110,90,.16)" stroke-width="1.4" transform="translate(1 1)">' + parts + '</g>' +
+      '<g class="lace-lit" fill="none" stroke="#ffd86b" stroke-width="1.8">' + parts + '</g>' +
+      '<path class="seam-lit" d="M0 0 L195 470 L390 0 M0 844 L195 380 L390 844" fill="none" stroke="#ffe08a" stroke-width="2.5"/></svg>';
+  }
+
   /* ---------------- openings ---------------- */
   function opening() {
     var E = C.event;
@@ -207,19 +349,20 @@
           '<div class="tag-text"><span class="t1">' + esc(L(E)) + '</span><span class="t2">' + esc(T.couple) + '</span><span class="t3">' + esc(T.tap) + '</span></div></div></button>' +
       '</div></div>';
     }
-    var walima = C.theme === 'walima';
-    var art = walima
-      ? img('walima-ink-bush', 'env-art', ' style="width:44%;left:-6%;top:-3%"') + img('walima-rose', 'env-art', ' style="width:48%;right:-10%;top:-2%;transform:rotate(10deg)"') +
-        img('walima-lily', 'env-art', ' style="width:36%;left:-4%;bottom:-3%"') + img('walima-merian', 'env-art', ' style="width:40%;right:-6%;bottom:-2%"')
-      : img('barat-rose', 'env-art', ' style="width:40%;left:-10%;bottom:-4%;transform:scaleX(-1)"') + img('barat-tulips-r', 'env-art', ' style="width:34%;right:-8%;bottom:-3%"');
-    return '<div class="op op-env" id="op"><div class="op-box">' +
+    if (C.theme === 'barat') {
+      return '<div class="op op-stage" id="op"><div class="op-box"><div class="slit"></div>' +
+        '<button class="stage-tap" id="opener" type="button" aria-label="' + esc(T.tap) + '">' +
+          '<span class="st0 caps">' + esc(L(E)) + '</span><span class="st1">' + esc(T.couple) + '</span>' + ornament() + '<span class="st2">' + esc(T.tap) + '</span></button>' +
+      '</div></div>';
+    }
+    return '<div class="op op-env op-glow" id="op"><div class="op-box">' +
       '<div class="env-in"></div>' +
       '<div class="flap l"><i></i></div><div class="flap r"><i></i></div><div class="flap b"><i></i></div><div class="flap t"><i></i></div>' +
-      art +
-      '<p class="env-word" style="top:' + (walima ? '74%' : '18%') + ';color:var(--ink)"><span class="big">' + esc(walima ? T.invited : L(E)) + '</span>' + (walima ? '' : '<span class="names">' + esc(T.couple) + '</span>') + '</p>' +
+      envelopeLace() +
+      '<p class="env-word" style="top:73%;color:var(--ink)"><span class="big">' + esc(T.invited) + '</span><span class="names">' + esc(T.couple) + '</span></p>' +
       '<button class="wax" id="opener" type="button" aria-label="' + esc(T.tap) + '">' + sealSVG() + '</button>' +
-      '<p class="tap-hint" style="top:calc(56% + 74px);color:var(--ink)">' + esc(T.tap) + '</p>' +
-      (C.theme === 'barat' ? sehraSVG('sehra', 390, 844, 26, false) : '') +
+      '<p class="tap-hint" style="top:calc(56% + 72px);color:var(--ink)">' + esc(T.tap) + '</p>' +
+      '<div class="flash"></div>' +
     '</div></div>';
   }
 
@@ -244,22 +387,29 @@
         diyasSVG() + text + '</section>';
     }
     if (t === 'barat') {
-      return '<section class="cover barat" id="cover"><div class="layer wash"></div>' + archLines() + sehraSVG('layer sehra-top', 390, 170, 24, true) +
-        img('barat-lemoyne', 'layer lemoyne bloom d3') + img('barat-rose', 'layer rose2 bloom d3') +
-        img('barat-tulips-r', 'layer tulips bloom d2 breeze2') + img('barat-rose', 'layer rose bloom d1') + text + '</section>';
+      return '<section class="cover barat closed" id="cover"><div class="layer stage-bg"></div>' + stageFrame() +
+        '<div class="layer chand-wrap"><div class="chand-swing">' + chandelier() + '</div></div>' + candelabra('cand l') + candelabra('cand r') +
+        img('barat-rose-red', 'layer rosebed c bloom d3') + img('barat-rose-red', 'layer rosebed l bloom d1') + img('barat-rose-red', 'layer rosebed r bloom d2') +
+        text +
+        '<div class="drape l"><i></i><span class="tie"></span></div><div class="drape r"><i></i><span class="tie"></span></div>' + valance() + '</section>';
     }
-    return '<section class="cover walima" id="cover">' + cornerFlourish('tl') + cornerFlourish('tr') + cornerFlourish('bl') + cornerFlourish('br') +
-      img('walima-ink-bush', 'layer bush bloom d1') + img('walima-rose', 'layer rosei bloom d2') +
-      img('walima-lily', 'layer lily bloom d2 breeze') + img('walima-merian', 'layer merian bloom d3 breeze2') +
-      img('walima-fly1', 'layer fly', ' id="fly1" style="opacity:0"') + img('walima-fly2', 'layer fly', ' id="fly2" style="opacity:0"') + text + '</section>';
+    return '<section class="cover walima" id="cover"><div class="layer sky"></div><div class="layer sun"></div>' +
+      '<svg class="layer hedge" viewBox="0 0 390 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q20 8 40 26 Q60 6 82 24 Q104 4 128 22 Q150 6 172 24 Q196 2 220 22 Q244 6 266 24 Q290 4 312 22 Q336 6 358 24 Q376 10 390 26 V80 H0Z" fill="#a7bb93"/><path d="M0 44 Q24 26 48 42 Q74 24 100 40 Q126 24 152 40 Q178 22 204 40 Q230 24 256 40 Q282 22 308 40 Q334 24 360 40 Q378 30 390 40 V80 H0Z" fill="#8aa47a"/></svg>' +
+      cypress('cyp l1', 200) + cypress('cyp l2', 150) + cypress('cyp r1', 200) + cypress('cyp r2', 150) +
+      birds().replace('class="layer birds"', 'class="layer birds b1"') + birds().replace('class="layer birds"', 'class="layer birds b2"') +
+      fountain() +
+      img('barat-lemoyne', 'layer wtop l bloom d3') + img('barat-erica', 'layer wtop r bloom d3') +
+      img('barat-tulips-l', 'layer wrose r bloom d2 breeze2') + img('barat-rose', 'layer wrose l bloom d1 breeze') +
+      butterflySVG('bf1', '#e99aab', '#fde4ea') + butterflySVG('bf2', '#d9a35c', '#fff1cf') +
+      text + '</section>';
   }
 
   /* ---------------- sections ---------------- */
   function corner(name, style) { return img(name, 'corner-art', ' style="' + style + '"'); }
   var CORNERS = {
     mehndi: [corner('mehndi-geranium', 'width:120px;right:-34px;top:-20px;transform:rotate(-12deg)'), corner('mehndi-carnation', 'width:96px;left:-52px;bottom:-60px'), corner('mehndi-marigold', 'width:180px;right:-50px;bottom:-40px;opacity:.75')],
-    barat: [corner('barat-tulips-l', 'width:130px;right:-40px;top:-24px;transform:rotate(-10deg)'), corner('barat-erica', 'width:76px;left:-40px;bottom:-56px'), corner('barat-lemoyne', 'width:120px;right:-36px;bottom:-30px;transform:scaleX(-1)')],
-    walima: [corner('walima-fly2', 'width:70px;right:24px;top:20px;transform:rotate(14deg)'), corner('walima-ink-rose', 'width:120px;left:-64px;bottom:-66px;opacity:.6'), corner('walima-merian', 'width:120px;right:-34px;bottom:-24px;opacity:.75')]
+    barat: [corner('barat-rose-red', 'width:120px;right:-40px;top:30px;transform:rotate(-20deg)'), '', corner('barat-rose-red', 'width:120px;right:-34px;bottom:-30px;transform:scaleX(-1)')],
+    walima: [corner('barat-tulips-l', 'width:130px;right:-40px;top:-20px;transform:rotate(-10deg)'), corner('barat-erica', 'width:76px;left:-40px;bottom:-56px'), corner('barat-lemoyne', 'width:120px;right:-36px;bottom:-30px;transform:scaleX(-1)')]
   }[C.theme];
 
   function sections() {
@@ -268,7 +418,8 @@
       return '<p class="person rv"><span class="n">' + esc(UR ? p.ur : p.en) + '</span>' + (UR ? '' : '<span class="full caps">' + esc(p.full) + '</span>') +
         '<span class="parent">' + esc(UR ? p.urParent : p.parent) + '</span></p>';
     };
-    var welcome = '<section class="s">' + CORNERS[0] +
+    var GL = C.theme === 'barat' ? garland : function () { return ''; };
+    var welcome = '<section class="s s-welcome">' + GL(41) + CORNERS[0] +
       '<h2 class="s-title write rv">' + esc(T.welcome) + '</h2>' + ornament() +
       '<p class="p rv">' + words(L(C.welcome)) + '</p>' +
       (IS_MEHNDI ? MEHNDI.map(person).join(ornament())
@@ -282,7 +433,7 @@
 
     var under = '<div class="under"><span class="a">' + esc(T.youre) + '</span><span class="b">' + esc(UR ? C.dayUr : C.dayEn) + '</span>' +
       '<span class="c">' + esc(UR ? C.dateUr : C.dateEn) + '</span><span class="d">' + esc(L(C.coverTime)) + '</span></div>';
-    var scratch = '<section class="s">' +
+    var scratch = '<section class="s s-scratch">' +
       '<h2 class="s-title write rv">' + esc(T.scratch) + '</h2>' + ornament() +
       '<p class="forever" id="forever">' + esc(T.forever) + '</p>' +
       '<div class="heart-wrap rv" id="heart">' + under + '<canvas></canvas><svg class="outline" viewBox="-7 -7 114 106" aria-hidden="true"><path d="' + HEART_D + '" fill="none" style="stroke:var(--gold)" stroke-width="1.4"/></svg></div>' +
@@ -292,12 +443,12 @@
     '</section>';
 
     var unit = function (k, l) { return '<div class="u"><span class="num" data-k="' + k + '">--</span><span class="lbl">' + esc(l) + '</span></div>'; };
-    var countdown = '<section class="s">' + CORNERS[1] +
+    var countdown = '<section class="s s-cd">' + GL(52) + CORNERS[1] +
       '<h2 class="s-title write rv">' + esc(T.cd) + '</h2>' + ornament() +
       '<div class="cd rv" id="cd">' + unit('d', T.units[0]) + unit('h', T.units[1]) + unit('m', T.units[2]) + unit('s', T.units[3]) + '</div>' +
       '<p class="cd-done" id="cdDone" hidden></p></section>';
 
-    var prog = '<section class="s">' + ICON.clock +
+    var prog = '<section class="s s-prog">' + GL(63) + ICON.clock +
       '<h2 class="s-title write rv">' + esc(T.prog) + '</h2>' + ornament() +
       '<p class="p soft rv">' + esc(dateLine) + '</p>' +
       '<ul class="prog">' + C.program.map(function (it) {
@@ -306,7 +457,7 @@
 
     var V = C.venue, venue = '';
     if (V) {
-      venue = '<section class="s">' + ICON.pin +
+      venue = '<section class="s s-venue">' + ICON.pin +
         '<h2 class="s-title write rv">' + esc(T.venue) + '</h2>' + ornament() +
         '<p class="venue-name rv">' + esc(V.name ? L({ en: V.name, ur: V.nameUr || V.name }) : L(V)) + '</p>' +
         (V.name ? '<p class="p soft rv">' + esc(L(V)) + '</p>' : '') +
@@ -317,7 +468,7 @@
     var who = C.theme === 'mehndi'
       ? '<h2 class="s-title write rv">' + esc(T.sisters) + '</h2>' + ornament() + SISTERS.map(function (s) { return '<p class="host sm rv">' + esc(L(s)) + '</p>'; }).join('')
       : '<h2 class="s-title write rv">' + esc(T.hosts) + '</h2>' + ornament() + HOSTS.map(function (h) { return '<p class="host rv">' + esc(L(h)) + '</p>'; }).join('');
-    var closing = '<section class="s" style="padding-bottom:110px">' + CORNERS[2] + ICON.heart + who +
+    var closing = '<section class="s s-close" style="padding-bottom:110px">' + GL(74) + CORNERS[2] + ICON.heart + who +
       '<p class="big-script rv">' + esc(T.end) + '</p>' +
       (IS_MEHNDI ? '' : '<span class="end-seal rv">' + sealSVG() + '</span>') + '<p class="signoff rv">' + esc(T.couple) + '</p></section>';
     return welcome + scratch + countdown + prog + venue + closing;
@@ -342,18 +493,23 @@
     function petal(x, y, vx, vy) { parts.push({ k: 'p', x: x, y: y, vx: vx, vy: vy, r: 5 + R() * 5, rot: R() * 6.3, vr: (R() - .5) * 2.5, sw: R() * 6.3, c: pick(cols), life: 0, max: 30 }); }
     function sparkle(x, y, max) { parts.push({ k: 's', x: x, y: y, life: 0, max: max || .8 + R() * 1.4, r: 1.6 + R() * 2.6, c: pick(GOLD) }); }
     function dot(x, y, vx, vy, c, r) { parts.push({ k: 'd', x: x, y: y, vx: vx, vy: vy, r: r || 1.5 + R() * 3, c: c, life: 0, max: 3 + R() * 2 }); }
+    function firefly() { parts.push({ k: 'f', x: R() * w, y: h * (.2 + R() * .7), vx: (R() - .5) * 14, vy: (R() - .5) * 10, r: 1.4 + R() * 1.6, ph: R() * 6.3, life: 0, max: 9 + R() * 6 }); }
+    function bokeh() { parts.push({ k: 'b', x: R() * w, y: h + 20, vy: -(10 + R() * 16), vx: (R() - .5) * 6, r: 8 + R() * 18, a: .14 + R() * .2, c: R() < .5 ? '255,214,222' : '255,236,200', life: 0, max: 60 }); }
     function mote() { parts.push({ k: 'm', x: R() * w, y: h + 10, vy: -(8 + R() * 14), vx: (R() - .5) * 6, r: 1 + R() * 2.2, life: 0, max: 50 }); }
     function count(k) { var n = 0; for (var i = 0; i < parts.length; i++) if (parts[i].k === k) n++; return n; }
     function ambient(dt) {
       function every(name, ms, fn) { timers[name] = (timers[name] || 0) + dt * 1000; if (timers[name] > ms) { timers[name] = 0; fn(); } }
-      if (C.theme === 'mehndi') every('p', 650, function () { if (count('p') < 24) petal(R() * w, -20, (R() - .5) * 16, 26 + R() * 24); });
+      if (C.theme === 'mehndi') {
+        every('p', 520, function () { if (count('p') < 26) petal(R() * w, -20, (R() - .5) * 16, 26 + R() * 24); });
+        every('f', 300, function () { if (count('f') < 22) firefly(); });
+      }
       if (C.theme === 'barat') {
         every('p', 820, function () { if (count('p') < 18) petal(R() * w, -20, (R() - .5) * 16, 24 + R() * 22); });
-        every('s', 420, function () { if (count('s') < 16) sparkle(R() * w, R() * h); });
+        every('s', 260, function () { if (count('s') < 26) sparkle(R() * w, R() * h); });
       }
       if (C.theme === 'walima') {
-        every('m', 380, function () { if (count('m') < 30) mote(); });
-        every('p', 1700, function () { if (count('p') < 8) petal(R() * w, -20, (R() - .5) * 14, 20 + R() * 18); });
+        every('b', 520, function () { if (count('b') < 20) bokeh(); });
+        every('p', 900, function () { if (count('p') < 16) petal(R() * w, -20, (R() - .5) * 14, 22 + R() * 20); });
       }
     }
     function step(now) {
@@ -379,6 +535,19 @@
           p.vy += 240 * dt; p.vx *= .98; p.x += p.vx * dt; p.y += p.vy * dt;
           ctx.globalAlpha = Math.max(0, 1 - p.life / p.max); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
           if (p.life > p.max || p.y > h + 20) parts.splice(i, 1);
+        } else if (p.k === 'f') {
+          p.ph += dt * 3; p.vx += (R() - .5) * 20 * dt; p.vy += (R() - .5) * 20 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          var fa = Math.max(0, Math.sin(p.ph)) * Math.min(1, p.life, p.max - p.life);
+          var fg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+          fg.addColorStop(0, 'rgba(255,240,170,' + fa + ')'); fg.addColorStop(.3, 'rgba(255,214,110,' + fa * .5 + ')'); fg.addColorStop(1, 'rgba(255,200,90,0)');
+          ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2); ctx.fill();
+          if (p.life > p.max) parts.splice(i, 1);
+        } else if (p.k === 'b') {
+          p.y += p.vy * dt; p.x += p.vx * dt;
+          var bg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r), ba = p.a * Math.min(1, p.life / 2);
+          bg.addColorStop(0, 'rgba(' + p.c + ',' + ba + ')'); bg.addColorStop(1, 'rgba(' + p.c + ',0)');
+          ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          if (p.y < -40 || p.life > p.max) parts.splice(i, 1);
         } else if (p.k === 'm') {
           p.y += p.vy * dt; p.x += p.vx * dt;
           ctx.globalAlpha = Math.min(.5, p.life / 3) * (1 - p.life / p.max); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
@@ -401,15 +570,14 @@
         var n = big ? 60 : 24, i, a, sp;
         for (i = 0; i < n; i++) {
           a = -Math.PI / 2 + (R() - .5) * Math.PI * 1.5; sp = (big ? 200 : 130) + R() * (big ? 220 : 110);
-          if (C.theme === 'walima') dot(x, y, Math.cos(a) * sp * .8, Math.sin(a) * sp * .8, R() < .6 ? '#263454' : '#8fa1bd');
-          else petal(x, y, Math.cos(a) * sp * .75, Math.sin(a) * sp * .75);
+          petal(x, y, Math.cos(a) * sp * .75, Math.sin(a) * sp * .75);
         }
-        if (C.theme !== 'walima') for (i = 0; i < (big ? 22 : 8); i++) sparkle(x + (R() - .5) * 160, y + (R() - .5) * 140, .6 + R() * .8);
+        for (i = 0; i < (big ? 26 : 8); i++) sparkle(x + (R() - .5) * 160, y + (R() - .5) * 140, .6 + R() * .8);
       },
       rain: function (x0, x1, y) {  // dots falling over the heart ("our forever begins")
         if (reduced) return;
-        var off = cv.getBoundingClientRect().left, c = C.theme === 'walima' ? '#263454' : '#c9a050';
-        for (var i = 0; i < 46; i++) (function (k) { setTimeout(function () { dot(x0 - off + R() * (x1 - x0), y - 30 + R() * 30, (R() - .5) * 20, 20 + R() * 40, k % 3 ? c : (C.theme === 'walima' ? '#8fa1bd' : '#e8a8b2'), 1.2 + R() * 2.6); }, k * 45); })(i);
+        var off = cv.getBoundingClientRect().left, c = C.theme === 'walima' ? '#c97a8c' : '#c9a050';
+        for (var i = 0; i < 46; i++) (function (k) { setTimeout(function () { dot(x0 - off + R() * (x1 - x0), y - 30 + R() * 30, (R() - .5) * 20, 20 + R() * 40, k % 3 ? c : (C.theme === 'barat' ? '#b81f38' : '#e8a8b2'), 1.2 + R() * 2.6); }, k * 45); })(i);
       }
     };
   })();
@@ -442,26 +610,30 @@
       setTimeout(function () { op.remove(); }, 3900);
       return;
     }
-    op.classList.add('opening');
-    setTimeout(function () { op.classList.add('flap-open'); }, 250);
-    setTimeout(function () { op.classList.add('part'); if (C.theme !== 'barat') revealPage(); }, 1800);
     if (C.theme === 'barat') {
-      setTimeout(function () { var s = op.querySelector('.sehra'); s.classList.add('show'); }, 1700);
-      setTimeout(function () { op.querySelector('.sehra').classList.add('away'); revealPage(); }, 2500);
+      op.classList.add('opening');
+      setTimeout(function () { document.getElementById('cover').classList.remove('closed'); op.classList.add('part'); }, 700);
+      setTimeout(revealPage, 1300);
+      setTimeout(function () { op.remove(); document.body.classList.remove('locked'); }, 2600);
+      return;
     }
-    setTimeout(function () { op.remove(); document.body.classList.remove('locked'); }, C.theme === 'barat' ? 4300 : 3100);
+    op.classList.add('opening', 'lit');
+    setTimeout(function () { op.classList.add('flap-open'); }, 1100);
+    setTimeout(function () { op.classList.add('part'); revealPage(); }, 2000);
+    setTimeout(function () { op.classList.add('gone'); document.body.classList.remove('locked'); }, 2700);
+    setTimeout(function () { op.remove(); }, 3700);
   }
   // butterflies fly in and settle by the title (Walima)
   function flyButterflies() {
     var cover = document.getElementById('cover'), W = cover.clientWidth, H = cover.clientHeight;
-    [['fly1', [[-80, H * .55], [W * .3, H * .38], [W * .12, H * .2], [W * .14, H * .14]], 0],
-     ['fly2', [[W + 80, H * .7], [W * .7, H * .45], [W * .86, H * .26], [W * .76, H * .17]], 500]].forEach(function (b) {
+    [['bf1', [[-80, H * .62], [W * .3, H * .45], [W * .1, H * .3], [W * .16, H * .2]], 0],
+     ['bf2', [[W + 80, H * .7], [W * .72, H * .5], [W * .9, H * .34], [W * .82, H * .24]], 600]].forEach(function (b) {
       var el = document.getElementById(b[0]); if (!el || !el.animate) return;
       var kf = b[1].map(function (p, i) { return { transform: 'translate(' + f(p[0] - 30) + 'px,' + f(p[1] - 30) + 'px) rotate(' + (i % 2 ? -12 : 10) + 'deg)', opacity: i === 0 ? 0 : 1 }; });
       setTimeout(function () {
         el.style.opacity = 1; el.style.left = 0; el.style.top = 0;
         el.animate(kf, { duration: 4200, easing: 'ease-in-out', fill: 'forwards' });
-        setTimeout(function () { el.classList.add('flutter'); }, 4200);
+        el.classList.add('flying');
       }, 300 + b[2]);
     });
   }
@@ -545,7 +717,7 @@
 
   /* ---------------- start ---------------- */
   var TEX = paperTexture();
-  window.CardArt = { seal: sealSVG, tex: TEX, toran: toran, sehra: sehraSVG };
+  window.CardArt = { seal: sealSVG, tex: TEX, toran: toran, sehra: sehraSVG, chandelier: chandelier, candelabra: candelabra, valance: valance, fountain: fountain, cypress: cypress, garland: garland };
   if (window.CARD_ART_ONLY) return;
 
   document.documentElement.setAttribute('data-theme', C.theme);
@@ -571,6 +743,7 @@
     opened = true;
     document.getElementById('op').remove();
     document.body.classList.remove('locked');
+    document.getElementById('cover').classList.remove('closed');
     revealPage();
     if (/[?&]all\b/.test(location.search)) document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
     if (/[?&]scratched\b/.test(location.search)) window.__revealHeart();

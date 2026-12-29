@@ -9,7 +9,7 @@
   html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #000; }
   #pv { position: relative; width: 1200px; height: 630px; overflow: hidden; }
   #pv .a { position: absolute; }
-  .txt { position: absolute; left: 300px; right: 300px; top: 70px; bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink); }
+  .txt { position: absolute; left: 260px; right: 260px; top: 70px; bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink); }
   .k { margin: 0; font-family: var(--font-script); font-size: 40px; color: var(--gold); line-height: 1.1; }
   .t { margin: 4px 0 0; font-family: var(--font-caps); font-weight: 600; font-size: 28px; letter-spacing: .38em; padding-left: .38em; color: var(--accent); }
   .nm { margin: 4px 0 0; font-family: var(--font-script); font-size: 86px; line-height: 1.15; white-space: nowrap; }
@@ -38,23 +38,28 @@
   function im(n, style) { return '<img class="a" src="' + ART + n + '.webp" style="' + style + '">'; }
   var bg = {
     mehndi: 'background: radial-gradient(ellipse at 50% 45%, #fff9e8, #f6ebcb 55%, #e9d9a8);',
-    barat: 'background: radial-gradient(ellipse at 50% 45%, #fffdf9, #fbf3ec 50%, #f2e0d8);',
-    walima: 'background: radial-gradient(ellipse at 50% 50%, rgba(240,244,248,.9), rgba(200,212,224,.85)), url(' + ART + 'walima-paper.webp) center / 380px;'
+    barat: 'background: radial-gradient(ellipse at 50% 30%, rgba(232,92,96,.55), transparent 55%), repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 2px, transparent 2px 24px), radial-gradient(ellipse at 50% 40%, #b01c2c 0%, #7a0f1a 50%, #3e050c 100%);',
+    walima: 'background: linear-gradient(#fbe8ea, #f7dade 45%, #f2e2da);'
   }[C.theme];
   var art = {
     mehndi: '<div class="a" style="left:0;right:0;top:0">' + A.toran(1200, 100, 4).replace('class="layer toran"', 'style="width:1200px;display:block"') + '</div>' +
       im('mehndi-carnation', 'width:300px;left:-30px;bottom:-60px') + im('mehndi-marigold', 'width:330px;left:180px;bottom:-90px;opacity:.9') +
       im('mehndi-marigold', 'width:330px;right:180px;bottom:-90px;opacity:.9;transform:scaleX(-1)') + im('mehndi-geranium', 'width:270px;right:-20px;bottom:-50px'),
-    barat: '<div class="a" style="left:0;right:0;top:0;height:150px">' + A.sehra('', 1200, 150, 64, true).replace('<svg ', '<svg style="width:1200px;height:150px;display:block" ') + '</div>' +
-      im('barat-rose', 'width:330px;left:-40px;bottom:-110px;transform:scaleX(-1)') + im('barat-tulips-r', 'width:300px;right:-30px;bottom:-90px') +
-      im('barat-lemoyne', 'width:170px;left:220px;bottom:-80px;opacity:.85') + im('barat-tulips-l', 'width:190px;right:220px;bottom:-70px;opacity:.85'),
-    walima: im('walima-ink-bush', 'width:300px;left:-40px;top:-40px') + im('walima-rose', 'width:300px;right:-50px;top:-50px') +
-      im('walima-lily', 'width:250px;left:-20px;bottom:-110px') + im('walima-merian', 'width:260px;right:-30px;bottom:-120px') +
-      im('walima-fly1', 'width:80px;left:290px;top:90px;transform:rotate(-10deg)') + im('walima-fly2', 'width:76px;right:290px;top:110px;transform:rotate(12deg)')
+    barat: '<div class="a" style="left:-20px;top:0;width:200px;bottom:0;background:repeating-linear-gradient(90deg,#5c0912 0,#8f1422 18px,#c2283a 30px,#9a1626 42px,#5c0912 60px);clip-path:polygon(0 0,100% 0,30% 62%,70% 100%,0 100%)"></div>' +
+      '<div class="a" style="right:-20px;top:0;width:200px;bottom:0;background:repeating-linear-gradient(90deg,#5c0912 0,#8f1422 18px,#c2283a 30px,#9a1626 42px,#5c0912 60px);clip-path:polygon(0 0,100% 0,100% 100%,30% 100%,70% 62%)"></div>' +
+      '<div class="a" style="left:0;right:0;top:0;height:80px">' + A.valance().replace('class="layer valance"', 'style="width:1200px;height:80px;display:block"') + '</div>' +
+      '<div class="a" style="left:500px;top:-40px;width:200px">' + A.chandelier().replace('class="layer chandelier"', 'style="width:200px;display:block"') + '</div>' +
+      im('barat-rose-red', 'width:240px;left:140px;bottom:-130px;transform:scaleX(-1)') + im('barat-rose-red', 'width:230px;right:140px;bottom:-130px'),
+    walima: '<div class="a" style="left:0;right:0;bottom:60px;height:90px;background:radial-gradient(ellipse at 50% 100%,#8aa47a 0,#a7bb93 40%,transparent 72%)"></div>' +
+      '<div class="a" style="left:40px;bottom:40px;width:70px">' + A.cypress('x', 220).replace('class="layer x"', 'style="width:70px;display:block"') + '</div>' +
+      '<div class="a" style="right:40px;bottom:40px;width:70px">' + A.cypress('x', 220).replace('class="layer x"', 'style="width:70px;display:block"') + '</div>' +
+      im('barat-rose', 'width:300px;left:-40px;bottom:-110px;transform:scaleX(-1)') + im('barat-tulips-l', 'width:260px;right:-30px;bottom:-90px') +
+      im('barat-lemoyne', 'width:170px;left:150px;top:-60px;transform:rotate(160deg)') + im('barat-erica', 'width:120px;right:170px;top:-40px;transform:rotate(200deg)')
   }[C.theme];
   var day = UR ? C.dayUr + '، ' + C.dateUr : C.dayEn + ' · ' + C.dateEn;
   var time = UR ? '، ' + C.coverTime.ur : ' · ' + C.coverTime.en;
   var pv = document.getElementById('pv');
+  if (C.theme === 'barat') { var st = document.documentElement.style; st.setProperty('--ink', '#fff1c8'); st.setProperty('--accent', '#f3d58a'); st.setProperty('--gold', '#ffd98a'); }
   pv.setAttribute('style', bg);
   pv.innerHTML = art +
     '<div class="txt' + (UR ? ' ur' : '') + '"' + (UR ? ' dir="rtl"' : '') + '>' +
