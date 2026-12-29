@@ -103,8 +103,8 @@
       '<polygon points="' + pts.join(' ') + '" fill="url(#' + id + ')"/>' +
       '<circle cx="50" cy="50" r="34" fill="none" style="stroke:var(--seal-dark)" stroke-width="2.4" opacity=".55"/>' +
       '<circle cx="50" cy="50" r="30" style="fill:var(--seal-dark)" opacity=".15"/>' +
-      '<text x="50.8" y="61.2" text-anchor="middle" font-family="Great Vibes, cursive" font-size="32" style="fill:var(--seal-dark)" opacity=".95">' + (letters || 'A&amp;B') + '</text>' +
-      '<text x="49.6" y="60" text-anchor="middle" font-family="Great Vibes, cursive" font-size="32" fill="#fff" opacity=".45">' + (letters || 'A&amp;B') + '</text>' +
+      '<text x="50.8" y="59.4" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="21" letter-spacing="1" style="fill:var(--seal-dark)" opacity=".95">' + (letters || 'A&amp;B') + '</text>' +
+      '<text x="49.8" y="58.4" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="21" letter-spacing="1" fill="#fff" opacity=".5">' + (letters || 'A&amp;B') + '</text>' +
       '<ellipse cx="34" cy="26" rx="12" ry="6" transform="rotate(-30 34 26)" fill="#fff" opacity=".22"/></svg>';
   }
   function ornament() {
@@ -670,11 +670,21 @@
 
   /* ---------------- sections ---------------- */
   function corner(name, style) { return img(name, 'corner-art', ' style="' + style + '"'); }
+  // a small hand-tied bouquet of real painted roses; side 'l' or 'r' sets which top corner it leans out of
+  function bouquet(side, style) {
+    var m = side === 'r' ? ' scaleX(-1)' : '';
+    return '<div class="corner-art bouquet" style="' + style + ';transform:rotate(' + (side === 'r' ? -128 : 128) + 'deg)' + m + '">' +
+      img('barat-erica', 'bq', ' style="width:44%;left:8%;top:4%;transform:rotate(-28deg)"') +
+      img('barat-erica', 'bq', ' style="width:44%;right:8%;top:4%;transform:rotate(28deg) scaleX(-1)"') +
+      img('barat-rose', 'bq', ' style="width:52%;left:-2%;top:16%;transform:rotate(-34deg)"') +
+      img('barat-rose', 'bq', ' style="width:52%;right:-2%;top:16%;transform:rotate(34deg) scaleX(-1)"') +
+      img('barat-rose-red', 'bq', ' style="width:58%;left:21%;top:0"') + '</div>';
+  }
   var CORNERS = {
     mehndi: [corner('mehndi-geranium', 'width:120px;right:-34px;top:-20px;transform:rotate(-12deg)'), corner('mehndi-carnation', 'width:96px;left:-52px;bottom:-60px'), corner('mehndi-marigold', 'width:180px;right:-50px;bottom:-40px;opacity:.75')],
-    barat: [corner('barat-rose-red', 'width:140px;right:-44px;top:30px;transform:rotate(-20deg)') + corner('barat-rose', 'width:120px;left:-46px;top:200px;transform:rotate(30deg) scaleX(-1)'),
+    barat: [bouquet('l', 'left:-30px;top:-30px') + bouquet('r', 'right:-30px;top:-30px'),
             corner('barat-rose', 'width:110px;left:-44px;bottom:-30px;transform:scaleX(-1)'),
-            corner('barat-rose-red', 'width:140px;right:-40px;bottom:-30px;transform:scaleX(-1)') + corner('barat-rose', 'width:120px;left:-44px;top:40px;transform:rotate(160deg)')],
+            bouquet('l', 'left:-30px;top:-30px') + bouquet('r', 'right:-30px;top:-30px') + corner('barat-rose-red', 'width:140px;right:-40px;bottom:-30px;transform:scaleX(-1)')],
     mela: [corner('mehndi-geranium', 'width:120px;right:-34px;top:-20px;transform:rotate(-12deg)'), corner('mehndi-carnation', 'width:96px;left:-52px;bottom:-60px'), corner('mehndi-marigold', 'width:180px;right:-50px;bottom:-40px;opacity:.75')],
     royal: [corner('barat-rose-red', 'width:120px;right:-40px;top:30px;transform:rotate(-20deg)'), '', corner('barat-rose-red', 'width:120px;right:-34px;bottom:-30px;transform:scaleX(-1)')],
     ivory: [corner('ivory-rose', 'width:130px;right:-40px;top:-10px;transform:rotate(-14deg)'), corner('ivory-merian', 'width:90px;left:-40px;bottom:-56px'), corner('ivory-rose', 'width:120px;right:-36px;bottom:-30px;transform:scaleX(-1)')],
@@ -694,9 +704,12 @@
     if (!box) return;
     var rows = box.querySelectorAll('.prow');
     function upd() {
-      var r = box.getBoundingClientRect(), p = (window.innerHeight * .62 - r.top) / r.height;
-      p = Math.max(0, Math.min(1, p)); fill.style.height = (p * 100).toFixed(1) + '%';
-      rows.forEach(function (row) { var rr = row.getBoundingClientRect(); row.classList.toggle('lit', rr.top + rr.height / 2 < r.top + p * r.height + 2); });
+      var r = box.getBoundingClientRect(), reach = window.innerHeight * .62 - r.top, at = -1;
+      var ys = [].map.call(rows, function (row) { var d = row.querySelector('.pdot').getBoundingClientRect(); return d.top + d.height / 2 - r.top; });
+      ys.forEach(function (y, i) { if (y <= reach) at = i; });
+      var stop = Math.max(at, 0);  // before the first event it waits at the first one
+      fill.style.height = ys.length ? ys[stop].toFixed(1) + 'px' : '0';
+      rows.forEach(function (row, i) { row.classList.toggle('lit', i <= at); row.classList.toggle('here', i === stop); });
     }
     window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
   }

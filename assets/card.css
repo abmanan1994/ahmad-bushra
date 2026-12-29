@@ -863,3 +863,17 @@ section.s { position: relative; padding: 64px 34px; text-align: center; }
 [data-theme="ink"] .prow .pt, [data-theme="ink"] .reveal-date .rd-time { color: #6e5a2c; }
 .prog2 .pline { inset-inline-start: calc(36% + 19px); }
 .prow .pe { padding-inline-start: 6px; }
+
+/* =================== round 8 =================== */
+/* the flower glides from event to event and rests in front of one */
+.prog2 .pfill { transition: height .7s cubic-bezier(.3, .7, .3, 1); }
+.prog2 .ptip { bottom: -17px; width: 34px; height: 34px; margin-left: -17px; }
+.prow.here .pdot { opacity: 0; }
+/* Barat: small bouquets of real roses at the top corners */
+.bouquet { width: 150px; height: 150px; opacity: 1; z-index: 2 !important; filter: drop-shadow(0 4px 5px rgba(80, 10, 20, .25)); }
+.bouquet .bq { position: absolute; height: auto; }
+/* blue Walima envelope: "TAP TO OPEN" in capitals */
+[data-theme="ink"] .tap-hint { font-family: var(--font-caps); font-style: normal; text-transform: uppercase; letter-spacing: .22em; font-size: 13px; font-weight: 600; }
+[dir="rtl"][data-theme="ink"] .tap-hint, [data-theme="ink"] [dir="rtl"] .tap-hint { font-family: var(--font-ur); letter-spacing: 0; font-size: 15px; }
+.bouquet { width: 128px; height: 128px; }
+[data-theme="ink"] .ptip ellipse { fill: #7f93b6 !important; }
