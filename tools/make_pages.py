@@ -28,7 +28,7 @@ EVENTS = {
         },
         "dateIso": "2027-03-18", "dayEn": "Thursday", "dayUr": "جمعرات",
         "dateEn": "18 March 2027", "dateUr": "۱۸ مارچ ۲۰۲۷",
-        "time": None,
+        "time": {"en": "8:00 PM", "ur": "رات آٹھ بجے", "iso": "2027-03-18T20:00:00+05:00"},
         "venue": None,  # the Mehndi card has no venue
     },
     "barat": {
@@ -42,7 +42,7 @@ EVENTS = {
         },
         "dateIso": "2027-03-19", "dayEn": "Friday", "dayUr": "جمعہ",
         "dateEn": "19 March 2027", "dateUr": "۱۹ مارچ ۲۰۲۷",
-        "time": None,
+        "time": {"en": "1:00 PM", "ur": "دوپہر ایک بجے", "iso": "2027-03-19T13:00:00+05:00"},
         "venue": {"name": None, "en": "Bahawalnagar", "ur": "بہاولنگر",
                   "map": "https://www.google.com/maps/search/?api=1&query=Bahawalnagar"},
     },
@@ -57,7 +57,7 @@ EVENTS = {
         },
         "dateIso": "2027-03-20", "dayEn": "Saturday", "dayUr": "ہفتہ",
         "dateEn": "20 March 2027", "dateUr": "۲۰ مارچ ۲۰۲۷",
-        "time": None,
+        "time": {"en": "1:00 PM", "ur": "دوپہر ایک بجے", "iso": "2027-03-20T13:00:00+05:00"},
         "venue": {"name": None, "en": "Dunga Bunga", "ur": "ڈونگہ بونگہ",
                   "map": "https://www.google.com/maps/search/?api=1&query=Dunga+Bunga"},
     },
@@ -95,7 +95,8 @@ PAGE = """<!DOCTYPE html>
 for slug, card in EVENTS.items():
     e = card["event"]
     title = f"{e['en']} · Ahmad & Bushra · {card['dateEn']}"
-    desc = f"You are invited · آپ مدعو ہیں · {e['ur']} · {card['dayEn']}, {card['dateEn']}"
+    when = f"{card['dayEn']}, {card['dateEn']}" + (f", {card['time']['en']}" if card["time"] else "")
+    desc = f"You are invited · آپ مدعو ہیں · {e['ur']} · {when}"
     out = ROOT / slug / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(PAGE.format(

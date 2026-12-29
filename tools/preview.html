@@ -18,15 +18,15 @@
   }
   .pv::before { content: ""; position: absolute; inset: 21px; border: 1px solid var(--gold-soft); opacity: .55; }
   .pv .toran { position: absolute; top: 18px; left: 40px; width: 1040px; margin: 0; }
-  .pv .seal-big { width: 118px; height: 118px; filter: drop-shadow(0 5px 6px rgba(0,0,0,.3)); }
+  .pv .seal-big { width: 104px; height: 104px; filter: drop-shadow(0 5px 6px rgba(0,0,0,.3)); }
   .pv .invited { margin: 10px 0 0; font-size: 17px; color: var(--ink-soft); }
   .pv .ev { margin: 2px 0 0; display: flex; align-items: baseline; gap: 22px; }
   .pv .ev .en { font-family: var(--font-caps); font-weight: 600; letter-spacing: .16em; font-size: 40px; color: var(--accent); }
   .pv .ev .ur { font-size: 34px; color: var(--gold); line-height: 1.6; }
   .pv .nm { margin: 0; font-family: var(--font-script); font-size: 104px; line-height: 1.05; color: var(--ink); }
   .pv .nm .amp { color: var(--gold); font-size: 80px; }
-  .pv .dt { margin: 6px 0 0; display: flex; align-items: baseline; gap: 20px; font-size: 21px; color: var(--accent); }
-  .pv .dt .ur { font-size: 22px; color: var(--ink-soft); line-height: 1.8; }
+  .pv .dt { margin: 4px 0 0; display: flex; flex-direction: column; align-items: center; font-size: 21px; color: var(--accent); }
+  .pv .dt .ur { font-size: 21px; color: var(--ink-soft); line-height: 1.9; }
   .sprig-c { position: absolute; width: 150px; bottom: 16px; }
   .sprig-c.l { left: 22px; }
   .sprig-c.r { right: 22px; transform: scaleX(-1); }
@@ -48,7 +48,7 @@
     '<p class="invited caps">You are invited · <span class="ur">آپ مدعو ہیں</span></p>' +
     '<p class="ev"><span class="en">' + C.event.en + '</span><span class="ur">' + C.event.ur + '</span></p>' +
     '<p class="nm">Ahmad <span class="amp">&amp;</span> Bushra</p>' +
-    '<p class="dt"><span class="caps">' + C.dayEn + ' · ' + C.dateEn + '</span><span class="ur">' + C.dayUr + '، ' + C.dateUr + '</span></p>' +
+    '<p class="dt"><span class="caps">' + C.dayEn + ' · ' + C.dateEn + (C.time ? ' · ' + C.time.en : '') + '</span><span class="ur">' + C.dayUr + '، ' + C.dateUr + (C.time ? '، ' + C.time.ur : '') + '</span></p>' +
     '<div class="sprig-c l">' + A.sprig() + '</div><div class="sprig-c r">' + A.sprig() + '</div>';
 })();
 </script>
