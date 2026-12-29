@@ -2,54 +2,61 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Makes the WhatsApp preview picture for one card: preview.html?e=mehndi (screenshot at 1200x630). -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<!-- Makes the WhatsApp preview picture for one card: preview.html?p=barat or ?p=barat-urdu (screenshot at 1200x630). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Pinyon+Script&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
 <link rel="stylesheet" href="../assets/card.css">
 <style>
-  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
-  body { display: grid; place-items: center; }
-  .pv {
-    position: relative; width: 1120px; height: 560px; border-radius: 8px;
-    background: radial-gradient(ellipse at 50% 30%, var(--paper), var(--paper) 50%, var(--paper2));
-    box-shadow: 0 20px 50px rgba(0,0,0,.35);
-    outline: 1.5px solid var(--gold-soft); outline-offset: -14px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    overflow: hidden;
-  }
-  .pv::before { content: ""; position: absolute; inset: 21px; border: 1px solid var(--gold-soft); opacity: .55; }
-  .pv .toran { position: absolute; top: 18px; left: 40px; width: 1040px; margin: 0; }
-  .pv .seal-big { width: 104px; height: 104px; filter: drop-shadow(0 5px 6px rgba(0,0,0,.3)); }
-  .pv .invited { margin: 10px 0 0; font-size: 17px; color: var(--ink-soft); }
-  .pv .ev { margin: 2px 0 0; display: flex; align-items: baseline; gap: 22px; }
-  .pv .ev .en { font-family: var(--font-caps); font-weight: 600; letter-spacing: .16em; font-size: 40px; color: var(--accent); }
-  .pv .ev .ur { font-size: 34px; color: var(--gold); line-height: 1.6; }
-  .pv .nm { margin: 0; font-family: var(--font-script); font-size: 104px; line-height: 1.05; color: var(--ink); }
-  .pv .nm .amp { color: var(--gold); font-size: 80px; }
-  .pv .dt { margin: 4px 0 0; display: flex; flex-direction: column; align-items: center; font-size: 21px; color: var(--accent); }
-  .pv .dt .ur { font-size: 21px; color: var(--ink-soft); line-height: 1.9; }
-  .sprig-c { position: absolute; width: 150px; bottom: 16px; }
-  .sprig-c.l { left: 22px; }
-  .sprig-c.r { right: 22px; transform: scaleX(-1); }
+  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #000; }
+  #pv { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+  #pv > svg { position: absolute; inset: 0; }
+  .txt { position: absolute; left: 345px; right: 345px; top: 150px; bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .k { margin: 0; font-family: var(--font-script); font-size: 40px; color: var(--gold); line-height: 1.1; }
+  .t { margin: 4px 0 0; font-family: var(--font-caps); font-weight: 600; font-size: 30px; letter-spacing: .34em; padding-left: .34em; color: var(--accent); }
+  .nm { margin: 4px 0 0; font-family: var(--font-script); font-size: 74px; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+  .nm .a { font-family: var(--font-script2); color: var(--gold); font-size: 54px; }
+  .d { margin: 8px 0 0; font-family: var(--font-caps); font-size: 17px; letter-spacing: .12em; white-space: nowrap; color: var(--accent); }
+  .ur .k { font-family: var(--font-ur); font-size: 26px; line-height: 2; }
+  .ur .t { font-family: var(--font-ur); font-size: 40px; letter-spacing: 0; padding: 0; line-height: 1.9; margin: 0; }
+  .ur .nm { font-family: var(--font-ur); font-size: 58px; line-height: 1.9; margin: 0; }
+  .ur .nm .a { font-family: var(--font-ur); font-size: 40px; }
+  .ur .d { font-family: var(--font-ur); font-size: 24px; letter-spacing: 0; line-height: 2; margin: 0; }
 </style>
 </head>
 <body>
-<div class="pv" id="pv"></div>
+<div id="pv"></div>
 <script>window.CARD_ART_ONLY = true;</script>
 <script src="../assets/card.js"></script>
 <script>
 (async function () {
-  var e = new URLSearchParams(location.search).get('e') || 'barat';
-  var page = await (await fetch('../' + e + '/index.html')).text();
+  var slug = new URLSearchParams(location.search).get('p') || 'barat';
+  await Promise.all(['40px "Pinyon Script"', '40px "Great Vibes"', '600 30px Cinzel', '30px "Noto Nastaliq Urdu"', '600 30px "Noto Nastaliq Urdu"', '20px "Cormorant Garamond"']
+    .map(function (f) { return document.fonts.load(f, 'Ahmad احمد'); }));
+  var page = await (await fetch('../' + slug + '/index.html')).text();
   var C = JSON.parse(page.match(/window\.CARD = (.*?);<\/script>/)[1]);
+  var UR = C.lang === 'ur';
   document.documentElement.setAttribute('data-theme', C.theme);
   var A = window.CardArt;
-  document.getElementById('pv').innerHTML =
-    '<div class="seal-big">' + A.seal() + '</div>' +
-    '<p class="invited caps">You are invited · <span class="ur">آپ مدعو ہیں</span></p>' +
-    '<p class="ev"><span class="en">' + C.event.en + '</span><span class="ur">' + C.event.ur + '</span></p>' +
-    '<p class="nm">Ahmad <span class="amp">&amp;</span> Bushra</p>' +
-    '<p class="dt"><span class="caps">' + C.dayEn + ' · ' + C.dateEn + (C.time ? ' · ' + C.time.en : '') + '</span><span class="ur">' + C.dayUr + '، ' + C.dateUr + (C.time ? '، ' + C.time.ur : '') + '</span></p>' +
-    '<div class="sprig-c l">' + A.sprig() + '</div><div class="sprig-c r">' + A.sprig() + '</div>';
+  var arch = 'M330 630 V250 C330 170 420 130 520 100 C560 88 592 66 600 30 C608 66 640 88 680 100 C780 130 870 170 870 250 V630';
+  var svg = '<svg viewBox="0 0 1200 630" width="1200" height="630">' +
+    '<rect width="1200" height="630" fill="url(#gF)"/><rect width="1200" height="630" fill="url(#jaali)"/><rect width="1200" height="630" fill="url(#tex)"/>' +
+    '<path d="' + arch + 'Z" fill="url(#gGlow)"/><path d="' + arch + 'Z" fill="url(#tex)"/>' +
+    '<path d="' + arch + '" fill="none" style="stroke:var(--frame-line)" stroke-width="3"/>' +
+    '<path d="M342 630 V252 C342 178 428 140 526 111 C564 99 594 78 600 46 C606 78 636 99 674 111 C772 140 858 178 858 252 V630" fill="none" style="stroke:var(--frame-line)" stroke-width="1.2" opacity=".8"/>' +
+    '<g transform="translate(150 560) scale(2.3)">' + A.cluster(21) + '</g>' +
+    '<g transform="translate(1050 560) scale(-2.3 2.3)">' + A.cluster(34) + '</g>' +
+    '<g transform="translate(150 80) scale(-1.1 -1.1)">' + A.cluster(45) + '</g>' +
+    '<g transform="translate(1050 80) scale(1.1 -1.1)">' + A.cluster(56) + '</g>' +
+    '<g transform="translate(600 24) scale(.6)">' + A.cluster(67) + '</g>' +
+    '</svg>';
+  var day = UR ? C.dayUr + '، ' + C.dateUr : C.dayEn + ' · ' + C.dateEn;
+  var time = C.time ? (UR ? '، ' + C.time.ur : ' · ' + C.time.en) : '';
+  document.getElementById('pv').innerHTML = A.defs(A.tex) + svg +
+    '<div class="txt' + (UR ? ' ur' : '') + '"' + (UR ? ' dir="rtl"' : '') + '>' +
+      '<p class="k">' + (UR ? C.event.kickerUr : C.event.kicker) + '</p>' +
+      '<p class="t">' + (UR ? C.event.ur : C.event.en) + '</p>' +
+      '<p class="nm">' + (UR ? 'احمد <span class="a">و</span> بشریٰ' : 'Ahmad <span class="a">&amp;</span> Bushra') + '</p>' +
+      '<p class="d">' + day + time + '</p>' +
+    '</div>';
 })();
 </script>
 </body>

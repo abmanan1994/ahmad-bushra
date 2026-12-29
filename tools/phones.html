@@ -3,6 +3,6 @@ body{margin:0;background:#888;display:flex;gap:20px;padding:20px;align-items:fle
 iframe{width:390px;border:0;background:#fff}
 </style></head><body>
 <script>
-const q=new URLSearchParams(location.search), h=q.get('h')||844, open=q.has('open')?'?open':'';
-for (const e of ['mehndi','barat','walima']) { const f=document.createElement('iframe'); f.src='../'+e+'/'+open; f.style.height=h+'px'; document.body.appendChild(f); }
+const q=new URLSearchParams(location.search), h=q.get('h')||844, open=q.has('open')?('?open'+(q.has('all')?'&all&ch=844':'')):'';
+for (const e of (q.get('set')||'mehndi,barat,walima').split(',')) { const f=document.createElement('iframe'); f.src='../'+e+'/'+open; f.style.height=h+'px'; document.body.appendChild(f); }
 </script></body></html>
