@@ -5,7 +5,8 @@
 
   var C = window.CARD || {};
   var UR = C.lang === 'ur';
-  var ART = '../assets/art/', PHOTO = '../assets/photo/';
+  var ROOT = C.root || '../';  // how far up the site's top folder is (classic/walima/ is two folders deep)
+  var ART = ROOT + 'assets/art/', PHOTO = ROOT + 'assets/photo/';
   function L(o) { return o == null ? '' : (typeof o === 'string' ? o : (UR ? o.ur : o.en)); }
 
   /* ---------------- people ---------------- */
@@ -22,8 +23,10 @@
   var IS_MEHNDI = KIND === 'mehndi';
   var HOSTS = [{ en: 'Mr & Mrs Haji Talib Hussain', ur: 'جناب و بیگم حاجی طالب حسین' }, { en: 'Mr & Mrs Abdul Mannan', ur: 'جناب و بیگم عبدالمنان' }];
   var SISTERS = [
-    { en: 'Hafsa Sabir', ur: 'حفصہ صابر' }, { en: 'Iqra Talib', ur: 'اقرا طالب' }, { en: 'Maryam Talib', ur: 'مریم طالب' },
-    { en: 'Asma Talib', ur: 'اسماء طالب' }, { en: 'Areen Fatima', ur: 'عرین فاطمہ' }
+    { en: 'Rashida Parveen', ur: 'راشدہ پروین' }, { en: 'Hafsa Sabir', ur: 'حفصہ صابر' }, { en: 'Iqra Talib', ur: 'اقرا طالب' },
+    { en: 'Maryam Talib', ur: 'مریم طالب' }, { en: 'Asma Talib', ur: 'اسماء طالب' }, { en: 'Areen Fatima', ur: 'عرین فاطمہ' },
+    { en: 'Izhaan Hussain', ur: 'ایزان حسین' }, { en: 'Horain Fatima', ur: 'حورین فاطمہ' }, { en: 'Muhammad Musa', ur: 'محمد موسیٰ' },
+    { en: 'Muhammad Mujtaba', ur: 'محمد مجتبیٰ' }
   ];
   var DAUGHTERS = [
     { bride: { en: 'Iram Talib', ur: 'ارم طالب' }, bp: { en: 'daughter of Haji Talib Hussain', ur: 'بنت حاجی طالب حسین' },
@@ -38,7 +41,7 @@
     forever: 'ہمارے نئے سفر کا آغاز', save: 'تاریخ محفوظ کریں', google: 'گوگل کیلنڈر', ics: 'فون کا کیلنڈر',
     cd: 'خوشی کی گھڑیاں', units: ['دن', 'گھنٹے', 'منٹ', 'سیکنڈ'], today: 'تقریب آج ہے!', thanks: 'ہماری خوشی میں شرکت کا شکریہ',
     prog: 'پروگرام', venue: 'مقام', maps: 'گوگل میپس پر راستہ دیکھیں', with: 'ہمراہ', alsoTitle: 'اور شادی کی تقریب',
-    hosts: 'منتظر', sisters: 'بہنیں آپ کی منتظر ہیں', end: 'آپ کے ساتھ خوشیاں منانے کا بے صبری سے انتظار ہے',
+    hosts: 'منتظر', sisters: 'منتظر', end: 'آپ کے ساتھ خوشیاں منانے کا بے صبری سے انتظار ہے',
     music: 'موسیقی', lang: 'English'
   } : {
     tap: 'Tap to open', invited: 'You are invited', couple: 'Ahmad & Bushra', and: '&', scroll: 'Scroll down',
@@ -46,7 +49,7 @@
     forever: 'Our forever begins', save: 'Save the date', google: 'Google Calendar', ics: 'Phone calendar',
     cd: 'Counting Down to Forever', units: ['Days', 'Hours', 'Minutes', 'Seconds'], today: 'The celebration is today!', thanks: 'Thank you for celebrating with us',
     prog: 'Programme', venue: 'Venue', maps: 'Open in Google Maps', with: 'with', alsoTitle: 'And the Weddings of',
-    hosts: 'Awaiting Your Arrival', sisters: 'The sisters are waiting for you', end: "We can't wait to celebrate with you!",
+    hosts: 'Awaiting Your Arrival', sisters: 'Awaiting Your Arrival', end: "We can't wait to celebrate with you!",
     music: 'Music', lang: 'اردو'
   };
 
@@ -205,6 +208,16 @@
   }
 
   /* ---------------- drawings for the Barat stage ---------------- */
+  function stringLights() {
+    var s = '<svg class="layer lights" viewBox="0 0 390 120" aria-hidden="true"><defs><radialGradient id="gBulbS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf0"/><stop offset=".35" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>';
+    [[20, 46], [60, 40]].forEach(function (a, k) {
+      var y0 = a[0], sag = a[1];
+      s += '<path d="M0 ' + y0 + ' Q195 ' + (y0 + sag * 2) + ' 390 ' + y0 + '" fill="none" stroke="#8a6a2c" stroke-width=".8" opacity=".6"/>';
+      for (var i = 0; i <= 20; i++) { var t = i / 20, u = 1 - t, x = t * 390, yy = u * u * y0 + 2 * u * t * (y0 + sag * 2) + t * t * y0;
+        s += '<circle class="twinkle" style="animation-delay:-' + f((i * .37 + k) % 2.2) + 's" cx="' + f(x) + '" cy="' + f(yy + 4) + '" r="5.5" fill="url(#gBulbS)"/><circle cx="' + f(x) + '" cy="' + f(yy + 4) + '" r="1.5" fill="#fffef4"/>'; }
+    });
+    return s + '</svg>';
+  }
   function chandelier() {
     var s = '<svg class="layer chandelier" viewBox="0 0 220 250" aria-hidden="true"><defs>' +
       '<linearGradient id="chG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d4a640"/><stop offset="1" stop-color="#8f6a1c"/></linearGradient>' +
@@ -258,6 +271,15 @@
     }
     return s + '</svg>';
   }
+  // roses climbing both sides and across the top, like a decorated royal entrance
+  function entranceFlowers() {
+    var spots = [[-9, 70, 28, 80], [-11, 56, 26, 100], [-8, 42, 24, 70], [-10, 28, 24, 110], [-6, 15, 22, 140], [6, 5, 20, 165], [22, -2, 18, 175],
+                 [40, -4, 18, 185], [58, -2, 18, 190], [74, 5, 20, 200], [84, 15, 22, 220], [86, 28, 24, 250], [88, 42, 24, 290], [87, 56, 26, 260], [89, 70, 28, 280]];
+    return spots.map(function (p, i) {
+      var name = i % 3 === 1 ? 'barat-rose' : 'barat-rose-red', flip = p[0] > 50 ? ' scaleX(-1)' : '';
+      return img(name, 'layer ent', ' style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;transform:rotate(' + p[3] + 'deg)' + flip + ';animation-delay:' + (.2 + i * .08).toFixed(2) + 's"');
+    }).join('');
+  }
   function stageFrame() {
     var d = 'M18 900 V230 C18 150 70 112 120 94 C150 84 172 62 180 34 C188 62 210 84 240 94 C290 112 342 150 342 230 V900';
     return '<svg class="layer stage-frame" viewBox="0 0 360 900" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#d4a640">' +
@@ -268,6 +290,7 @@
   function garland(seed) {
     var R = rng(seed || 41), s = '<svg class="garland-band" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><defs>' +
       '<radialGradient id="grR' + seed + '" cx=".5" cy=".95" r="1.05"><stop offset="0" stop-color="#5a0812"/><stop offset=".55" stop-color="#a3182a"/><stop offset="1" stop-color="#e0606c"/></radialGradient>' +
+      '<radialGradient id="grP' + seed + '" cx=".5" cy=".95" r="1.05"><stop offset="0" stop-color="#b8456b"/><stop offset=".55" stop-color="#e9779a"/><stop offset="1" stop-color="#fcd3df"/></radialGradient>' +
       '<linearGradient id="grL' + seed + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fae6a"/><stop offset="1" stop-color="#3d6232"/></linearGradient></defs>';
     function petal(l, w) { return 'M0 0 C' + f(w) + ' ' + f(-l * .25) + ' ' + f(w * .95) + ' ' + f(-l * .85) + ' 0 ' + f(-l) + ' C' + f(-w * .95) + ' ' + f(-l * .85) + ' ' + f(-w) + ' ' + f(-l * .25) + ' 0 0Z'; }
     for (var x = 4; x < 390; x += 13 + R() * 10) {
@@ -276,8 +299,9 @@
     }
     for (x = 8; x < 390; x += 22 + R() * 14) {
       var yy = 30 + Math.sin(x / 40) * 8 + (R() - .5) * 6, r = 8 + R() * 6, g = '<g transform="translate(' + f(x) + ' ' + f(yy) + ') rotate(' + f(R() * 360) + ')">';
-      for (var i = 0; i < 6; i++) g += '<path d="' + petal(r, r * .78) + '" transform="rotate(' + i * 60 + ')" fill="url(#grR' + seed + ')"/>';
-      for (i = 0; i < 4; i++) g += '<path d="' + petal(r * .5, r * .45) + '" transform="rotate(' + (i * 90 + 20) + ')" fill="url(#grR' + seed + ')"/>';
+      var gid = (R() < .45 ? 'grP' : 'grR') + seed;
+      for (var i = 0; i < 6; i++) g += '<path d="' + petal(r, r * .78) + '" transform="rotate(' + i * 60 + ')" fill="url(#' + gid + ')"/>';
+      for (i = 0; i < 4; i++) g += '<path d="' + petal(r * .5, r * .45) + '" transform="rotate(' + (i * 90 + 20) + ')" fill="url(#' + gid + ')"/>';
       s += g + '<circle r="' + f(r * .18) + '" fill="#4a0610"/></g>';
       if (R() < .5) s += '<circle cx="' + f(x + 11) + '" cy="' + f(yy - 9) + '" r="2" fill="#f2d18a"/>';
     }
@@ -529,6 +553,16 @@
           '<div class="tag-text"><span class="t1">' + esc(L(E)) + '</span><span class="t2">' + esc(T.couple) + '</span><span class="t3">' + esc(T.tap) + '</span></div></div></button>' +
       '</div></div>';
     }
+    if (C.theme === 'ink') {
+      return '<div class="op op-env" id="op"><div class="op-box"><div class="env-in"></div>' +
+        '<div class="flap l"><i></i></div><div class="flap r"><i></i></div><div class="flap b"><i></i></div><div class="flap t"><i></i></div>' +
+        img('walima-ink-bush', 'env-art', ' style="width:44%;left:-6%;top:-3%"') + img('walima-rose', 'env-art', ' style="width:48%;right:-10%;top:-2%;transform:rotate(10deg)"') +
+        img('walima-lily', 'env-art', ' style="width:36%;left:-4%;bottom:-3%"') + img('walima-merian', 'env-art', ' style="width:40%;right:-6%;bottom:-2%"') +
+        img('walima-ink-rose', 'env-art', ' style="width:30%;left:-10%;top:40%;opacity:.7"') + img('walima-ink-bush', 'env-art', ' style="width:28%;right:-8%;top:38%;opacity:.7;transform:scaleX(-1)"') +
+        '<p class="env-word" style="top:74%;color:var(--ink)"><span class="big">' + esc(T.invited) + '</span><span class="names">' + esc(T.couple) + '</span></p>' +
+        '<button class="wax" id="opener" type="button" aria-label="' + esc(T.tap) + '">' + sealSVG() + '</button>' +
+        '<p class="tap-hint" style="top:calc(56% + 72px);color:var(--ink)">' + esc(T.tap) + '</p></div></div>';
+    }
     if (C.theme === 'barat') {
       return '<div class="op op-stage" id="op"><div class="op-box"><div class="slit"></div>' +
         '<button class="stage-tap" id="opener" type="button" aria-label="' + esc(T.tap) + '">' +
@@ -564,13 +598,22 @@
     '</div><p class="c-scroll">' + esc(T.scroll) + '<i></i></p>';
     if (t === 'mehndi') {
       return '<section class="cover mehndi" id="cover"><div class="layer glow"></div>' + mandalaSVG() + toran(390, 110, 9) +
+        stringLights() + vgarland('vg l1', 470, 7) + vgarland('vg r1', 470, 8) +
         img('mehndi-marigold', 'layer marigold bloom d2') + img('mehndi-carnation', 'layer carnation bloom d1 breeze') + img('mehndi-geranium', 'layer geranium bloom d3 breeze2') +
         diyasSVG() + text + '</section>';
+    }
+    if (t === 'ink') {
+      return '<section class="cover ink" id="cover">' + cornerFlourish('tl') + cornerFlourish('tr') + cornerFlourish('bl') + cornerFlourish('br') +
+        img('walima-ink-bush', 'layer bush bloom d1') + img('walima-rose', 'layer rosei bloom d2') +
+        img('walima-ink-rose', 'layer inkl bloom d2 breeze') + img('walima-ink-bush', 'layer inkr bloom d3 breeze2') +
+        img('walima-lily', 'layer lily bloom d2 breeze') + img('walima-merian', 'layer merian bloom d3 breeze2') + img('walima-rose', 'layer rosebot bloom d3') +
+        img('walima-fly1', 'layer fly', ' id="fly1" style="opacity:0"') + img('walima-fly2', 'layer fly', ' id="fly2" style="opacity:0"') + text + '</section>';
     }
     if (t === 'barat') {
       return '<section class="cover barat closed" id="cover"><div class="layer stage-bg"></div>' + stageFrame() +
         '<div class="layer chand-wrap"><div class="chand-swing">' + chandelier() + '</div></div>' + candelabra('cand l') + candelabra('cand r') +
         img('barat-rose-red', 'layer rosebed c bloom d3') + img('barat-rose-red', 'layer rosebed l bloom d1') + img('barat-rose-red', 'layer rosebed r bloom d2') +
+        entranceFlowers() +
         text +
         '<div class="drape l"><i></i><span class="tie"></span></div><div class="drape r"><i></i><span class="tie"></span></div>' + valance() + '</section>';
     }
@@ -629,12 +672,34 @@
   function corner(name, style) { return img(name, 'corner-art', ' style="' + style + '"'); }
   var CORNERS = {
     mehndi: [corner('mehndi-geranium', 'width:120px;right:-34px;top:-20px;transform:rotate(-12deg)'), corner('mehndi-carnation', 'width:96px;left:-52px;bottom:-60px'), corner('mehndi-marigold', 'width:180px;right:-50px;bottom:-40px;opacity:.75')],
-    barat: [corner('barat-rose-red', 'width:120px;right:-40px;top:30px;transform:rotate(-20deg)'), '', corner('barat-rose-red', 'width:120px;right:-34px;bottom:-30px;transform:scaleX(-1)')],
+    barat: [corner('barat-rose-red', 'width:140px;right:-44px;top:30px;transform:rotate(-20deg)') + corner('barat-rose', 'width:120px;left:-46px;top:200px;transform:rotate(30deg) scaleX(-1)'),
+            corner('barat-rose', 'width:110px;left:-44px;bottom:-30px;transform:scaleX(-1)'),
+            corner('barat-rose-red', 'width:140px;right:-40px;bottom:-30px;transform:scaleX(-1)') + corner('barat-rose', 'width:120px;left:-44px;top:40px;transform:rotate(160deg)')],
     mela: [corner('mehndi-geranium', 'width:120px;right:-34px;top:-20px;transform:rotate(-12deg)'), corner('mehndi-carnation', 'width:96px;left:-52px;bottom:-60px'), corner('mehndi-marigold', 'width:180px;right:-50px;bottom:-40px;opacity:.75')],
     royal: [corner('barat-rose-red', 'width:120px;right:-40px;top:30px;transform:rotate(-20deg)'), '', corner('barat-rose-red', 'width:120px;right:-34px;bottom:-30px;transform:scaleX(-1)')],
     ivory: [corner('ivory-rose', 'width:130px;right:-40px;top:-10px;transform:rotate(-14deg)'), corner('ivory-merian', 'width:90px;left:-40px;bottom:-56px'), corner('ivory-rose', 'width:120px;right:-36px;bottom:-30px;transform:scaleX(-1)')],
+    ink: [corner('walima-fly2', 'width:70px;right:24px;top:20px;transform:rotate(14deg)') + corner('walima-ink-bush', 'width:140px;left:-50px;top:-30px;opacity:.75'),
+          corner('walima-ink-rose', 'width:130px;left:-60px;bottom:-60px;opacity:.7') + corner('walima-merian', 'width:110px;right:-40px;top:-20px;opacity:.7'),
+          corner('walima-merian', 'width:130px;right:-34px;bottom:-24px;opacity:.8') + corner('walima-lily', 'width:110px;left:-40px;bottom:-30px;opacity:.8')],
     walima: [corner('barat-tulips-l', 'width:130px;right:-40px;top:-20px;transform:rotate(-10deg)'), corner('barat-erica', 'width:76px;left:-40px;bottom:-56px'), corner('barat-lemoyne', 'width:120px;right:-36px;bottom:-30px;transform:scaleX(-1)')]
   }[C.theme];
+
+  function tipFlower() {
+    var s = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><g class="spin">';
+    for (var i = 0; i < 6; i++) s += '<ellipse rx="5.5" ry="10" transform="rotate(' + i * 60 + ') translate(0 -8)" style="fill:var(--petal1)" stroke="#fff" stroke-width=".8"/>';
+    return s + '<circle r="5" style="fill:var(--gold)"/></g></svg>';
+  }
+  function startProgLine() {
+    var box = document.getElementById('prog'), fill = document.getElementById('pfill');
+    if (!box) return;
+    var rows = box.querySelectorAll('.prow');
+    function upd() {
+      var r = box.getBoundingClientRect(), p = (window.innerHeight * .62 - r.top) / r.height;
+      p = Math.max(0, Math.min(1, p)); fill.style.height = (p * 100).toFixed(1) + '%';
+      rows.forEach(function (row) { var rr = row.getBoundingClientRect(); row.classList.toggle('lit', rr.top + rr.height / 2 < r.top + p * r.height + 2); });
+    }
+    window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  }
 
   function sections() {
     var E = C.event, dateLine = UR ? C.dayUr + '، ' + C.dateUr : C.dayEn + ', ' + C.dateEn;
@@ -648,6 +713,7 @@
       '<p class="p rv">' + words(L(C.welcome)) + '</p>' +
       (IS_MEHNDI ? MEHNDI.map(person).join(ornament())
         : person(P.groom) + '<p class="with rv">' + esc(T.with) + '</p>' + person(P.bride)) +
+      (KIND === 'mehndi' ? '<div class="photo-card rv"><img src="' + PHOTO + 'mela-henna.jpg" alt=""></div>' : '') +
       (KIND === 'walima' ? '<h3 class="s-title write rv" style="font-size:' + (UR ? '22px' : '34px') + ';margin-top:36px">' + esc(T.alsoTitle) + '</h3>' +
         DAUGHTERS.map(function (d) {
           return '<div class="couple-sm rv"><span class="n">' + esc(L(d.bride)) + '</span><span class="parent">' + esc(L(d.bp)) + '</span>' +
@@ -655,15 +721,19 @@
         }).join('') : '') +
     '</section>';
 
-    var under = '<div class="under"><span class="a">' + esc(T.youre) + '</span><span class="b">' + esc(UR ? C.dayUr : C.dayEn) + '</span>' +
-      '<span class="c">' + esc(UR ? C.dateUr : C.dateEn) + '</span><span class="d">' + esc(L(C.coverTime)) + '</span></div>';
+    var rosette = '<svg class="rosette" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" style="stroke:var(--gold)" stroke-width="1.4">' +
+      [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<path transform="rotate(' + a + ')" d="M0 -10 C8 -18 8 -30 0 -40 C-8 -30 -8 -18 0 -10Z" style="fill:var(--paper2)"/>'; }).join('') +
+      '<circle r="10" style="fill:var(--gold)"/><circle r="44" stroke-dasharray="2 4"/></g></svg>';
+    var under = '<div class="under">' + rosette + '</div>';
     var scratch = '<section class="s s-scratch">' +
       '<h2 class="s-title write rv">' + esc(T.scratch) + '</h2>' + ornament() +
       '<p class="forever" id="forever">' + esc(T.forever) + '</p>' +
       '<div class="heart-wrap rv" id="heart">' + under + '<canvas></canvas><svg class="outline" viewBox="-7 -7 114 106" aria-hidden="true"><path d="' + HEART_D + '" fill="none" style="stroke:var(--gold)" stroke-width="1.4"/></svg></div>' +
       '<p class="hint" id="hint">' + esc(T.scratchHint) + '</p>' +
+      '<div class="reveal-date" id="revealDate"><span class="rd-a">' + esc(T.youre) + '</span><span class="rd-day">' + esc(UR ? C.dayUr : C.dayEn) + '</span>' +
+        '<span class="rd-date">' + esc(UR ? C.dateUr : C.dateEn) + '</span><span class="rd-time">' + esc(L(C.coverTime)) + '</span></div>' +
       '<button class="save" id="save" type="button">' + ICON.cal + '<span>' + esc(T.save) + '</span></button>' +
-      '<div class="cal" id="cal"><a id="gcal" target="_blank" rel="noopener">' + esc(T.google) + '</a><a id="ics" download="ahmad-bushra-' + C.theme + '.ics">' + esc(T.ics) + '</a></div>' +
+      '<div class="cal" id="cal"><a id="gcal" target="_blank" rel="noopener">' + esc(T.google) + '</a><a id="ics" download="ahmad-bushra-' + (C.kind || C.theme) + '.ics">' + esc(T.ics) + '</a></div>' +
     '</section>';
 
     var unit = function (k, l) { return '<div class="u"><span class="num" data-k="' + k + '">--</span><span class="lbl">' + esc(l) + '</span></div>'; };
@@ -675,9 +745,9 @@
     var prog = '<section class="s s-prog">' + GL(63) + ICON.clock +
       '<h2 class="s-title write rv">' + esc(T.prog) + '</h2>' + ornament() +
       '<p class="p soft rv">' + esc(dateLine) + '</p>' +
-      '<ul class="prog">' + C.program.map(function (it) {
-        return '<li class="rv"><span class="t">' + esc(L(it.t)) + '</span><span class="e">' + esc(L(it.e)) + '</span>' + (it.note ? '<span class="note">' + esc(L(it.note)) + '</span>' : '') + '</li>';
-      }).join('') + '</ul></section>';
+      '<div class="prog2" id="prog"><div class="pline"><div class="pfill" id="pfill"><span class="ptip">' + tipFlower() + '</span></div></div>' + C.program.map(function (it) {
+        return '<div class="prow rv"><span class="pt">' + esc(L(it.t)) + '</span><span class="pdot"></span><span class="pe"><span class="e">' + esc(L(it.e)) + '</span>' + (it.note ? '<span class="note">' + esc(L(it.note)) + '</span>' : '') + '</span></div>';
+      }).join('') + '</div></section>';
 
     var V = C.venue, venue = '';
     if (V) {
@@ -690,7 +760,7 @@
     }
 
     var who = KIND === 'mehndi'
-      ? '<h2 class="s-title write rv">' + esc(T.sisters) + '</h2>' + ornament() + SISTERS.map(function (s) { return '<p class="host sm rv">' + esc(L(s)) + '</p>'; }).join('')
+      ? '<h2 class="s-title write rv">' + esc(T.sisters) + '</h2>' + ornament() + '<div class="names2 rv">' + SISTERS.map(function (s) { return '<p class="host sm">' + esc(L(s)) + '</p>'; }).join('') + '</div>'
       : '<h2 class="s-title write rv">' + esc(T.hosts) + '</h2>' + ornament() + HOSTS.map(function (h) { return '<p class="host rv">' + esc(L(h)) + '</p>'; }).join('');
     var closing = '<section class="s s-close" style="padding-bottom:110px">' + GL(74) + CORNERS[2] + ICON.heart + who +
       '<p class="big-script rv">' + esc(T.end) + '</p>' +
@@ -699,8 +769,8 @@
   }
 
   function build() {
-    var other = C.other ? '<a class="lang" id="lang" href="../' + C.other + '/" hidden><span class="' + (UR ? 'en' : 'ur') + '">' + esc(T.lang) + '</span></a>' : '';
-    var music = C.music ? '<audio id="music" src="../assets/music/' + C.music + '" loop preload="auto"></audio>' +
+    var other = C.other ? '<a class="lang" id="lang" href="' + ROOT + C.other + '/" hidden><span class="' + (UR ? 'en' : 'ur') + '">' + esc(T.lang) + '</span></a>' : '';
+    var music = C.music ? '<audio id="music" src="' + ROOT + 'assets/music/' + C.music + '" loop preload="auto"></audio>' +
       '<button class="lang" id="mute" type="button" aria-label="' + esc(T.music) + '" style="left:auto;right:max(14px,calc(50% - 226px));bottom:auto;top:14px;padding:9px;width:40px;height:40px;border:0;display:none">' + ICON.sound + '</button>' : '';
     document.getElementById('app').innerHTML = opening() +
       '<main class="stage" id="stage"><div class="sides"></div>' + cover() + sections() + '</main>' + other + music +
@@ -723,6 +793,13 @@
     function count(k) { var n = 0; for (var i = 0; i < parts.length; i++) if (parts[i].k === k) n++; return n; }
     function ambient(dt) {
       function every(name, ms, fn) { timers[name] = (timers[name] || 0) + dt * 1000; if (timers[name] > ms) { timers[name] = 0; fn(); } }
+      if (C.theme === 'ink') {
+        every('m', 380, function () { if (count('m') < 30) mote(); });
+        every('p', 1300, function () { if (count('p') < 10) petal(R() * w, -20, (R() - .5) * 14, 20 + R() * 18); });
+      }
+      if (C.theme === 'barat') {
+        every('b', 600, function () { if (count('b') < 14) bokeh(); });
+      }
       if (C.theme === 'mela') {
         every('p', 480, function () { if (count('p') < 26) petal(R() * w, -20, (R() - .5) * 16, 26 + R() * 24); });
         every('f', 340, function () { if (count('f') < 18) firefly(); });
@@ -807,13 +884,14 @@
         var n = big ? 60 : 24, i, a, sp;
         for (i = 0; i < n; i++) {
           a = -Math.PI / 2 + (R() - .5) * Math.PI * 1.5; sp = (big ? 200 : 130) + R() * (big ? 220 : 110);
-          petal(x, y, Math.cos(a) * sp * .75, Math.sin(a) * sp * .75);
+          if (C.theme === 'ink') dot(x, y, Math.cos(a) * sp * .8, Math.sin(a) * sp * .8, R() < .6 ? '#263454' : '#8fa1bd');
+          else petal(x, y, Math.cos(a) * sp * .75, Math.sin(a) * sp * .75);
         }
         for (i = 0; i < (big ? 26 : 8); i++) sparkle(x + (R() - .5) * 160, y + (R() - .5) * 140, .6 + R() * .8);
       },
       rain: function (x0, x1, y) {  // dots falling over the heart ("our forever begins")
         if (reduced) return;
-        var off = cv.getBoundingClientRect().left, c = C.theme === 'walima' ? '#c97a8c' : '#c9a050';
+        var off = cv.getBoundingClientRect().left, c = C.theme === 'ink' ? '#263454' : C.theme === 'walima' ? '#c97a8c' : '#c9a050';
         for (var i = 0; i < 46; i++) (function (k) { setTimeout(function () { dot(x0 - off + R() * (x1 - x0), y - 30 + R() * 30, (R() - .5) * 20, 20 + R() * 40, k % 3 ? c : (C.theme === 'barat' ? '#b81f38' : '#e8a8b2'), 1.2 + R() * 2.6); }, k * 45); })(i);
       }
     };
@@ -834,6 +912,7 @@
     FX.ambient();
     var lang = document.getElementById('lang'); if (lang) lang.hidden = false;
     if (C.theme === 'walima') flyButterflies();
+    if (C.theme === 'ink') flyInk();
   }
   function openCard() {
     if (opened) return; opened = true;
@@ -882,6 +961,19 @@
     });
   }
 
+  function flyInk() {
+    var cover = document.getElementById('cover'), W = cover.clientWidth, H = cover.clientHeight;
+    [['fly1', [[-80, H * .55], [W * .3, H * .38], [W * .12, H * .2], [W * .14, H * .14]], 0],
+     ['fly2', [[W + 80, H * .7], [W * .7, H * .45], [W * .86, H * .26], [W * .76, H * .17]], 500]].forEach(function (b) {
+      var el = document.getElementById(b[0]); if (!el || !el.animate) return;
+      var kf = b[1].map(function (p, i) { return { transform: 'translate(' + f(p[0] - 30) + 'px,' + f(p[1] - 30) + 'px) rotate(' + (i % 2 ? -12 : 10) + 'deg)', opacity: i === 0 ? 0 : 1 }; });
+      setTimeout(function () {
+        el.style.opacity = 1; el.style.left = 0; el.style.top = 0;
+        el.animate(kf, { duration: 4200, easing: 'ease-in-out', fill: 'forwards' });
+        setTimeout(function () { el.classList.add('flutter'); }, 4200);
+      }, 300 + b[2]);
+    });
+  }
   function startScratch() {
     var el = document.getElementById('heart'), cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
     var d = Math.min(window.devicePixelRatio || 1, 2), w = el.clientWidth, h = el.clientHeight, finished = false, moves = 0, drawing = false, lx = 0, ly = 0;
@@ -912,6 +1004,7 @@
       document.getElementById('hint').style.visibility = 'hidden';
       setTimeout(function () {
         document.getElementById('forever').classList.add('on');
+        document.getElementById('revealDate').classList.add('on');
         var f = document.getElementById('forever').getBoundingClientRect();
         FX.rain(f.left, f.right, f.top);
         document.getElementById('save').classList.add('on');
@@ -956,7 +1049,17 @@
     var items = document.querySelectorAll('.rv');
     if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
-    items.forEach(function (el) { io.observe(el); });
+    // a heading that is "written in" starts fully clipped, which the observer counts as off screen: watch a stand-in box instead
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.__title.classList.add('in'); io2.unobserve(e.target); } }); }, { threshold: .2 });
+    items.forEach(function (el) {
+      if (!el.classList.contains('write')) { io.observe(el); return; }
+      var probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none';
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      var wrap = document.createElement('div'); wrap.style.cssText = 'position:relative;height:0';
+      el.parentNode.insertBefore(wrap, el); probe.style.height = el.offsetHeight + 'px'; probe.style.bottom = 'auto';
+      wrap.appendChild(probe); probe.__title = el; io2.observe(probe);
+    });
   }
 
   /* ---------------- start ---------------- */
@@ -982,6 +1085,7 @@
   startReveal();
   startScratch();
   startCalendar();
+  startProgLine();
 
   // ?open skips the opening (for checking pages and making preview pictures)
   if (/[?&]open\b/.test(location.search)) {

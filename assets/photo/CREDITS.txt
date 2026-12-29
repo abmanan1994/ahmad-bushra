@@ -11,3 +11,4 @@ ivory-flowers.jpg: https://images.unsplash.com/photo-1753105619712-4bf61810ef2a
 ivory-chandelier.jpg: https://images.unsplash.com/photo-1785339677497-7568c223c3b5
 ivory-candles.jpg: https://images.unsplash.com/photo-1754466511580-03faa14e8dd5
 ivory-hang.jpg: https://images.unsplash.com/photo-1719248095828-1a4681d4a49e
+barat-curtain.jpg: https://images.unsplash.com/photo-1754390755591-581e31daa817
