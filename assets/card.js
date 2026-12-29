@@ -735,8 +735,10 @@
     '</section>';
 
     var rosette = '<svg class="rosette" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" style="stroke:var(--gold)" stroke-width="1.4">' +
-      [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<path transform="rotate(' + a + ')" d="M0 -10 C8 -18 8 -30 0 -40 C-8 -30 -8 -18 0 -10Z" style="fill:var(--paper2)"/>'; }).join('') +
-      '<circle r="10" style="fill:var(--gold)"/><circle r="44" stroke-dasharray="2 4"/></g></svg>';
+      [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<path transform="rotate(' + a + ')" d="M0 -25 C7 -31 7 -41 0 -48 C-7 -41 -7 -31 0 -25Z" style="fill:var(--paper2)"/>'; }).join('') +
+      '<circle r="23" style="fill:var(--paper)"/><circle r="19.5" stroke-width=".8"/></g>' +
+      // the couple's initials, in capitals, revealed when the heart is scratched
+      '<text y="5.6" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="15" letter-spacing=".5" style="fill:var(--accent)">A&amp;B</text></svg>';
     var under = '<div class="under">' + rosette + '</div>';
     var scratch = '<section class="s s-scratch">' +
       '<h2 class="s-title write rv">' + esc(T.scratch) + '</h2>' + ornament() +

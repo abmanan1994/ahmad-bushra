@@ -877,3 +877,7 @@ section.s { position: relative; padding: 64px 34px; text-align: center; }
 [dir="rtl"][data-theme="ink"] .tap-hint, [data-theme="ink"] [dir="rtl"] .tap-hint { font-family: var(--font-ur); letter-spacing: 0; font-size: 15px; }
 .bouquet { width: 128px; height: 128px; }
 [data-theme="ink"] .ptip ellipse { fill: #7f93b6 !important; }
+.heart-wrap .under .rosette { width: 66%; }
+/* Urdu cover names: room for the Nastaliq tails, so the gold shimmer does not cut them off */
+[dir="rtl"] .c-names .n { padding: .1em .4em .55em; margin: -.1em -.4em -.55em; line-height: 1.75; }
+[dir="rtl"] .cover.barat .c-names .n { font-size: clamp(44px, 14vw, 58px); }

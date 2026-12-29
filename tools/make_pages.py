@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Where the cards are online; the WhatsApp preview picture must be a full address.
-BASE = "https://abmanan1994.github.io/ahmad-bushra"
+BASE = "https://ahmad-bushra.pages.dev"
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@500;600"
          "&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Pinyon+Script"
