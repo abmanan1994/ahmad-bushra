@@ -881,3 +881,4 @@ section.s { position: relative; padding: 64px 34px; text-align: center; }
 /* Urdu cover names: room for the Nastaliq tails, so the gold shimmer does not cut them off */
 [dir="rtl"] .c-names .n { padding: .1em .4em .55em; margin: -.1em -.4em -.55em; line-height: 1.75; }
 [dir="rtl"] .cover.barat .c-names .n { font-size: clamp(44px, 14vw, 58px); }
+.heart-wrap .under .rosette.henna { width: 72%; }

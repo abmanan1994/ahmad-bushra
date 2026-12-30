@@ -25,7 +25,7 @@
   var SISTERS = [
     { en: 'Rashida Parveen', ur: 'راشدہ پروین' }, { en: 'Hafsa Sabir', ur: 'حفصہ صابر' }, { en: 'Iqra Talib', ur: 'اقرا طالب' },
     { en: 'Maryam Talib', ur: 'مریم طالب' }, { en: 'Asma Talib', ur: 'اسماء طالب' }, { en: 'Areen Fatima', ur: 'عرین فاطمہ' },
-    { en: 'Izhaan Hussain', ur: 'ایزان حسین' }, { en: 'Horain Fatima', ur: 'حورین فاطمہ' }, { en: 'Muhammad Musa', ur: 'محمد موسیٰ' },
+    { en: 'Izhaan Hussain', ur: 'اذہان حسین' }, { en: 'Horain Fatima', ur: 'حورین فاطمہ' }, { en: 'Muhammad Musa', ur: 'محمد موسیٰ' },
     { en: 'Muhammad Mujtaba', ur: 'محمد مجتبیٰ' }
   ];
   var DAUGHTERS = [
@@ -694,6 +694,27 @@
     walima: [corner('barat-tulips-l', 'width:130px;right:-40px;top:-20px;transform:rotate(-10deg)'), corner('barat-erica', 'width:76px;left:-40px;bottom:-56px'), corner('barat-lemoyne', 'width:120px;right:-36px;bottom:-30px;transform:scaleX(-1)')]
   }[C.theme];
 
+  // a henna (mehndi) design for the Mehndi heart: lotus mandala with paisleys, petals, dots and a scalloped edge
+  function hennaSVG() {
+    var H = '#8b3f17', s = '<svg class="rosette henna" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="' + H + '" stroke-linecap="round" stroke-linejoin="round">';
+    var i, a;
+    for (i = 0; i < 16; i++) { a = i * 22.5; s += '<path transform="rotate(' + a + ')" d="M-5.6 -40.5 Q0 -48.5 5.6 -40.5" stroke-width="1.1"/><circle transform="rotate(' + a + ')" cy="-46.6" r=".9" fill="' + H + '" stroke="none"/>'; }
+    s += '<circle r="39.5" stroke-width=".7" stroke-dasharray=".1 2.4" stroke-width="1.3"/>';
+    for (i = 0; i < 8; i++) {
+      a = i * 45;
+      // paisley (keri) pointing outward, with an inner curl and a row of dots
+      s += '<g transform="rotate(' + a + ')"><path d="M0 -14 C9 -16 11 -27 4 -35 C2 -31 -1 -29 -4 -27 C-9 -23 -7 -16 0 -14Z" stroke-width="1.2" fill="#f6e3c8"/>' +
+        '<path d="M0.5 -18.5 C5 -20 6 -25 3 -29" stroke-width=".8"/><circle cx="-1.6" cy="-22.6" r="1.5" fill="' + H + '" stroke="none"/></g>';
+      // small leaf between the paisleys
+      s += '<g transform="rotate(' + (a + 22.5) + ')"><path d="M0 -17 C3 -22 3 -27 0 -31 C-3 -27 -3 -22 0 -17Z" stroke-width=".9"/><path d="M0 -18.5 V-29" stroke-width=".5"/></g>';
+    }
+    s += '<circle r="13.5" stroke-width="1.1" fill="#f6e3c8"/>';
+    for (i = 0; i < 8; i++) s += '<path transform="rotate(' + (i * 45) + ')" d="M0 -3.6 C3.2 -6.5 3.2 -9.8 0 -12 C-3.2 -9.8 -3.2 -6.5 0 -3.6Z" stroke-width=".9"/>';
+    s += '<circle r="3" fill="' + H + '" stroke="none"/>';
+    for (i = 0; i < 8; i++) s += '<circle transform="rotate(' + (i * 45 + 22.5) + ')" cy="-9.4" r=".8" fill="' + H + '" stroke="none"/>';
+    return s + '</g></svg>';
+  }
+
   function tipFlower() {
     var s = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><g class="spin">';
     for (var i = 0; i < 6; i++) s += '<ellipse rx="5.5" ry="10" transform="rotate(' + i * 60 + ') translate(0 -8)" style="fill:var(--petal1)" stroke="#fff" stroke-width=".8"/>';
@@ -739,6 +760,7 @@
       '<circle r="23" style="fill:var(--paper)"/><circle r="19.5" stroke-width=".8"/></g>' +
       // the couple's initials, in capitals, revealed when the heart is scratched
       '<text y="5.6" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="15" letter-spacing=".5" style="fill:var(--accent)">A&amp;B</text></svg>';
+    if (IS_MEHNDI) rosette = hennaSVG();  // Bushra is not on the Mehndi card: a henna design instead of A&B
     var under = '<div class="under">' + rosette + '</div>';
     var scratch = '<section class="s s-scratch">' +
       '<h2 class="s-title write rv">' + esc(T.scratch) + '</h2>' + ornament() +
